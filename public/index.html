@@ -3,34 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashwright Construction | Roofing &amp; Exteriors</title>
+<title>Cashwright Construction | Roofing &amp; Exteriors in Louisville, KY and Nashville, TN</title>
 
 <!--
   ============================================================
   CASHWRIGHT CONSTRUCTION - cashwrightconstruction.com
   Single-file site. Nothing external except Google Fonts.
 
-  SWAP THESE BEFORE LAUNCH (search for each string):
+  STILL TO REPLACE BEFORE LAUNCH (search for each string):
     (555) 014-2200      phone, appears in header, hero, form, footer, schema
     5550142200          tel: href digits
-    hello@cashwrightconstruction.com
-    Greater Metro Area  service area headline
-    SERVICE AREA LIST   the city chips in #area
-    LIC #000000         license number in footer and schema
-    2016                year founded, drives the "years in business" stat
-    FORM_ENDPOINT       the form action in the JS handler near the bottom
+    2016                year founded, used in the schema
+
+  ALREADY REAL:
+    hello@cashwrightconstruction.com   routed via Cloudflare Email Routing
+    Louisville, KY and Nashville, TN   service areas, see #area and the schema
+
+  REMOVED ON PURPOSE:
+    license number      omitted until the license is issued. The FAQ and footer
+                        say "licensed and insured" without a number. Add the
+                        number to the footer .lic line and the FAQ answer later.
   ============================================================
 -->
 
-<meta name="description" content="Cashwright Construction builds and replaces roofs, siding, gutters, and windows across the Greater Metro Area. Licensed, insured, and free inspections. Built to be kept.">
+<meta name="description" content="Cashwright Construction builds and replaces roofs, siding, gutters, and windows in Louisville, KY and Nashville, TN. Licensed, insured, and free inspections. Built to be kept.">
 <meta name="theme-color" content="#12171C">
 <link rel="canonical" href="https://cashwrightconstruction.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cashwrightconstruction.com/">
 <meta property="og:site_name" content="Cashwright Construction">
-<meta property="og:title" content="Cashwright Construction | Roofing &amp; Exteriors">
-<meta property="og:description" content="Roofing, siding, gutters, and windows done to a standard you can hand down. Free inspection, honest scope, work that outlives the warranty.">
+<meta property="og:title" content="Cashwright Construction | Roofing &amp; Exteriors in Louisville and Nashville">
+<meta property="og:description" content="Roofing, siding, gutters, and windows done to a standard you can hand down. Serving Louisville, KY and Nashville, TN. Free inspection, honest scope, work that outlives the warranty.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312171C'/%3E%3Cpath d='M32 6 L55 18 V45 L32 57 L9 45 V18 Z' stroke='%23F2EEE6' stroke-width='3.4' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M18 39 L32 23 L46 39' stroke='%23F2EEE6' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M32 23 V45 M23 45 H41' stroke='%23B8873B' stroke-width='4.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -270,6 +274,10 @@ nav a:hover::after{right:0}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chips span{border:1px solid rgba(242,238,230,.2);border-radius:30px;padding:8px 17px;font-size:14px;color:#CBD4DA}
 .chips span.more{border-style:dashed;color:var(--brass-lt);border-color:rgba(208,162,78,.5)}
+.markets{display:grid;gap:28px}
+.market .mk{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--bone);margin-bottom:14px}
+.market .mk svg{color:var(--brass-lt);flex:none}
+.market .mk i{flex:1;height:1px;background:rgba(242,238,230,.16);font-style:normal}
 
 /* ============ FORM ============ */
 .quote{background:var(--bone);color:var(--slate)}
@@ -302,6 +310,7 @@ form{background:#FBF9F4;border:1px solid var(--line-bone);border-radius:var(--r)
 .f.bad input,.f.bad select{border-color:#B4442E}
 form .btn{width:100%;margin-top:6px;white-space:normal;text-align:center}
 .fineprint{font-size:12.5px;color:#76705F;margin-top:14px;text-align:center;line-height:1.5}
+.formerr{display:none;margin-top:14px;padding:12px 14px;border-radius:9px;background:#FBEAE6;border:1px solid #E0B4A9;color:#8C2F19;font-size:14px;line-height:1.5;text-align:center}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sent{display:none;text-align:center;padding:26px 10px}
 .sent svg{color:var(--brass-deep);margin:0 auto 18px}
@@ -450,9 +459,9 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
 <section class="hero">
   <div class="shell hero-in">
     <svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true" style="--ac:#F2EEE6"><use href="#cw"/></svg>
-    <p class="kicker">Roofing &amp; Exteriors</p>
+    <p class="kicker">Roofing &amp; Exteriors &nbsp;&middot;&nbsp; Louisville &amp; Nashville</p>
     <h1>A roof is not a repair. It is <em>the thing holding everything else up.</em></h1>
-    <p class="hero-sub">Cashwright builds roofs, siding, gutters, and windows to a standard that outlasts the warranty paperwork. Free inspection, a scope you can actually read, and a crew that shows up when it says it will.</p>
+    <p class="hero-sub">Cashwright builds roofs, siding, gutters, and windows across Louisville and Nashville, to a standard that outlasts the warranty paperwork. Free inspection, a scope you can actually read, and a crew that shows up when it says it will.</p>
     <div class="hero-btns">
       <a class="btn btn-brass btn-lg" href="#quote">Get a free inspection <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn-ghost btn-lg" href="tel:5550142200"><svg width="17" height="17" aria-hidden="true"><use href="#i-phone"/></svg> (555) 014-2200</a>
@@ -658,17 +667,29 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
     <div class="area rv">
       <div>
         <p class="kicker">Where we work</p>
-        <h2 class="h2" style="font-size:clamp(26px,3.6vw,38px)">Greater Metro Area and the surrounding counties</h2>
-        <p class="lede" style="font-size:16.5px">If you are just outside the list, call anyway. We take work past the line when the job is right.</p>
-      </div>
-      <div>
-        <!-- SERVICE AREA LIST: replace these with your actual cities -->
-        <div class="chips">
-          <span>Downtown</span><span>Northside</span><span>Eastgate</span><span>Westbrook</span>
-          <span>Fairview</span><span>Millcreek</span><span>Ridgeway</span><span>Southport</span>
-          <span>Havenwood</span><span>Clayton</span><span class="more">+ surrounding counties</span>
-        </div>
+        <h2 class="h2" style="font-size:clamp(26px,3.6vw,38px)">Two markets,<br>one crew standard</h2>
+        <p class="lede" style="font-size:16.5px">Louisville and Nashville, plus the surrounding counties in Kentucky, Southern Indiana, and Middle Tennessee. If you are just outside the list, call anyway. We take work past the line when the job is right.</p>
         <a class="btn btn-ghost" style="margin-top:26px" href="#quote"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg> Check my address</a>
+      </div>
+      <div class="markets">
+        <div class="market">
+          <span class="mk"><svg width="17" height="17" aria-hidden="true"><use href="#i-pin"/></svg> Louisville, KY <i></i></span>
+          <div class="chips">
+            <span>Louisville</span><span>St. Matthews</span><span>Jeffersontown</span><span>Middletown</span>
+            <span>Prospect</span><span>Anchorage</span><span>Fern Creek</span><span>Shelbyville</span>
+            <span>La Grange</span><span>Shepherdsville</span><span>Mount Washington</span>
+            <span>Jeffersonville, IN</span><span>New Albany, IN</span><span class="more">+ surrounding counties</span>
+          </div>
+        </div>
+        <div class="market">
+          <span class="mk"><svg width="17" height="17" aria-hidden="true"><use href="#i-pin"/></svg> Nashville, TN <i></i></span>
+          <div class="chips">
+            <span>Nashville</span><span>Franklin</span><span>Brentwood</span><span>Hendersonville</span>
+            <span>Mount Juliet</span><span>Murfreesboro</span><span>Smyrna</span><span>Gallatin</span>
+            <span>Spring Hill</span><span>Nolensville</span><span>Bellevue</span>
+            <span>Green Hills</span><span class="more">+ surrounding counties</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -732,6 +753,7 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
         <div class="f"><label for="ms">Anything else we should know</label><textarea id="ms" name="message" placeholder="Age of the roof, where you see the problem, whether a claim is already filed."></textarea></div>
         <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-brass btn-lg" type="submit">Request my free inspection <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="formerr" id="formerr" role="alert"></p>
         <p class="fineprint">We use this only to schedule your inspection. No lists, no resale, no robocalls.</p>
       </div>
       <div class="sent" role="status" aria-live="polite">
@@ -773,7 +795,7 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
       </details>
       <details>
         <summary>Are you licensed and insured?</summary>
-        <div class="ans">Licensed under LIC #000000 and carrying both general liability and workers compensation. We are happy to send current certificates before you sign anything, and we pull the permit on every job that requires one.</div>
+        <div class="ans">Yes. We carry both general liability and workers compensation, and we pull the permit on every job that requires one. We are happy to send current certificates and license details before you sign anything, so ask and we will email them over.</div>
       </details>
     </div>
   </div>
@@ -825,13 +847,14 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
         <b>Contact</b>
         <a href="tel:5550142200">(555) 014-2200</a>
         <a href="mailto:hello@cashwrightconstruction.com">hello@cashwrightconstruction.com</a>
+        <p>Louisville, KY &nbsp;&middot;&nbsp; Nashville, TN</p>
         <p>Mon to Sat, 7a to 7p</p>
         <p>Emergency service available</p>
       </div>
     </div>
     <div class="fbot">
       <span>&copy; <span id="yr">2026</span> Cashwright Construction. All rights reserved.</span>
-      <span class="lic">LIC #000000 &nbsp;&middot;&nbsp; Licensed &amp; Insured &nbsp;&middot;&nbsp; Built to Be Kept</span>
+      <span class="lic">Licensed &amp; Insured &nbsp;&middot;&nbsp; Louisville, KY &nbsp;&middot;&nbsp; Nashville, TN &nbsp;&middot;&nbsp; Built to Be Kept</span>
     </div>
   </div>
 </footer>
@@ -852,10 +875,21 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
   "telephone":"+1-555-014-2200",
   "email":"hello@cashwrightconstruction.com",
   "slogan":"Built to Be Kept",
-  "description":"Cashwright Construction provides roof replacement, roof repair, storm damage restoration, siding, gutters, and window installation across the Greater Metro Area.",
+  "description":"Cashwright Construction provides roof replacement, roof repair, storm damage restoration, siding, gutters, and window installation in Louisville, Kentucky and Nashville, Tennessee.",
   "priceRange":"$$",
   "foundingDate":"2016",
-  "areaServed":["Downtown","Northside","Eastgate","Westbrook","Fairview","Millcreek","Ridgeway","Southport","Havenwood","Clayton"],
+  "areaServed":[
+    {"@type":"City","name":"Louisville","address":{"@type":"PostalAddress","addressLocality":"Louisville","addressRegion":"KY","addressCountry":"US"}},
+    {"@type":"City","name":"Nashville","address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"}},
+    {"@type":"City","name":"Franklin","address":{"@type":"PostalAddress","addressLocality":"Franklin","addressRegion":"TN","addressCountry":"US"}},
+    {"@type":"City","name":"Brentwood","address":{"@type":"PostalAddress","addressLocality":"Brentwood","addressRegion":"TN","addressCountry":"US"}},
+    {"@type":"City","name":"Murfreesboro","address":{"@type":"PostalAddress","addressLocality":"Murfreesboro","addressRegion":"TN","addressCountry":"US"}},
+    {"@type":"City","name":"St. Matthews","address":{"@type":"PostalAddress","addressLocality":"St. Matthews","addressRegion":"KY","addressCountry":"US"}},
+    {"@type":"City","name":"Jeffersontown","address":{"@type":"PostalAddress","addressLocality":"Jeffersontown","addressRegion":"KY","addressCountry":"US"}},
+    {"@type":"City","name":"Shelbyville","address":{"@type":"PostalAddress","addressLocality":"Shelbyville","addressRegion":"KY","addressCountry":"US"}},
+    {"@type":"City","name":"Jeffersonville","address":{"@type":"PostalAddress","addressLocality":"Jeffersonville","addressRegion":"IN","addressCountry":"US"}},
+    {"@type":"City","name":"New Albany","address":{"@type":"PostalAddress","addressLocality":"New Albany","addressRegion":"IN","addressCountry":"US"}}
+  ],
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"19:00"}],
   "hasOfferCatalog":{
     "@type":"OfferCatalog","name":"Roofing and Exterior Services",
@@ -879,7 +913,7 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
     {"@type":"Question","name":"How long does a roof replacement take?","acceptedAnswer":{"@type":"Answer","text":"Most residential asphalt roofs are a single day for tear off and install. Metal, tile, and larger or steeper roofs run two to four days."}},
     {"@type":"Question","name":"What warranty comes with the work?","acceptedAnswer":{"@type":"Answer","text":"A manufacturer warranty on the material, typically 25 to 50 years, plus a Cashwright workmanship warranty on the install. Both are written and delivered at close out."}},
     {"@type":"Question","name":"Do you offer financing?","acceptedAnswer":{"@type":"Answer","text":"Yes, through third party lenders, with the rate and total cost shown up front."}},
-    {"@type":"Question","name":"Are you licensed and insured?","acceptedAnswer":{"@type":"Answer","text":"Yes. Licensed and carrying general liability and workers compensation. Certificates available on request."}}
+    {"@type":"Question","name":"Are you licensed and insured?","acceptedAnswer":{"@type":"Answer","text":"Yes. We carry general liability and workers compensation, and we pull the permit on every job that requires one. Certificates and license details are available on request."}}
   ]
 }
 </script>
@@ -955,28 +989,35 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
     if(!valid){ firstBad.focus(); firstBad.scrollIntoView({block:'center', behavior:'smooth'}); return; }
 
     var btn = form.querySelector('button[type=submit]');
+    var label = btn.innerHTML;
     btn.disabled = true; btn.textContent = 'Sending...';
 
-    /* ------------------------------------------------------------------
-       FORM_ENDPOINT
-       Replace the block below with a real POST. Two easy options:
+    var payload = {};
+    new FormData(form).forEach(function(v, k){ payload[k] = v; });
 
-       Formspree:
-         fetch('https://formspree.io/f/YOUR_ID', {
-           method:'POST',
-           headers:{'Accept':'application/json'},
-           body:new FormData(form)
-         }).then(function(){ form.classList.add('done'); });
+    var fail = function(msg){
+      btn.disabled = false; btn.innerHTML = label;
+      var box = document.getElementById('formerr');
+      box.textContent = msg;
+      box.style.display = 'block';
+    };
 
-       Netlify Forms:
-         add  netlify  and  name="inspection"  to the <form> tag,
-         plus a hidden input <input type="hidden" name="form-name" value="inspection">,
-         then remove the e.preventDefault() above and let it post natively.
-    ------------------------------------------------------------------ */
-    setTimeout(function(){
+    fetch('/api/inspection', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
+    .then(function(res){
+      if (!res.ok || !res.d.ok) {
+        return fail((res.d && res.d.error) || 'Something went wrong. Please call us at (555) 014-2200.');
+      }
       form.classList.add('done');
       form.scrollIntoView({block:'center', behavior:'smooth'});
-    }, 550);
+    })
+    .catch(function(){
+      fail('Could not reach the server. Please call us at (555) 014-2200.');
+    });
   });
 })();
 </script>

@@ -38,12 +38,174 @@ function securityHeaders(res) {
   res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
 }
 
+/* ------------------------------------------------------------------
+   Lead intake: POST /api/inspection
+
+   Emails the submission to LEAD_TO via Resend, and ALWAYS writes it to
+   the server log first. If the mail send fails or no API key is set, the
+   lead still exists in the Railway logs, so a submission can never vanish
+   silently. Set these in Railway > Variables:
+
+     RESEND_API_KEY   from resend.com/api-keys
+     LEAD_TO          where leads are delivered
+     LEAD_FROM        verified sender, e.g. leads@cashwrightconstruction.com
+------------------------------------------------------------------- */
+
+const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
+const LEAD_TO = process.env.LEAD_TO || 'hello@cashwrightconstruction.com';
+const LEAD_FROM = process.env.LEAD_FROM || 'Cashwright Site <leads@cashwrightconstruction.com>';
+
+const MAX_BODY = 20 * 1024;          // 20KB
+const RATE_MAX = 5;                  // submissions
+const RATE_WINDOW = 10 * 60 * 1000;  // per 10 minutes per IP
+const hits = new Map();
+
+function clientIp(req) {
+  const f = req.headers['x-forwarded-for'];
+  return (f ? String(f).split(',')[0] : req.socket.remoteAddress || '').trim();
+}
+
+// read-only check, so a visitor who mistypes the form is never locked out
+function rateLimited(ip) {
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter(t => now - t < RATE_WINDOW);
+  hits.set(ip, list);
+  return list.length >= RATE_MAX;
+}
+
+// only counted once a submission actually passes validation
+function recordHit(ip) {
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter(t => now - t < RATE_WINDOW);
+  list.push(now);
+  hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+}
+
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const clean = (s, max) => String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+
+function jsonRes(res, status, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(body) });
+  res.end(body);
+}
+
+async function sendLead(lead) {
+  if (!RESEND_API_KEY) {
+    console.warn('[lead] NO RESEND_API_KEY SET, lead logged only, not emailed');
+    return { sent: false, reason: 'no_api_key' };
+  }
+  const rows = [
+    ['Name', lead.first_name + ' ' + lead.last_name],
+    ['Phone', lead.phone],
+    ['Email', lead.email],
+    ['Address', lead.address],
+    ['Service', lead.service],
+    ['Timeline', lead.urgency],
+    ['Notes', lead.message || '(none)']
+  ];
+  const html =
+    '<h2 style="font-family:sans-serif;margin:0 0 14px">New inspection request</h2>' +
+    '<table style="font-family:sans-serif;font-size:15px;border-collapse:collapse">' +
+    rows.map(([k, v]) =>
+      `<tr><td style="padding:6px 16px 6px 0;color:#666;vertical-align:top"><b>${esc(k)}</b></td>` +
+      `<td style="padding:6px 0">${esc(v)}</td></tr>`).join('') +
+    '</table>' +
+    `<p style="font-family:sans-serif;font-size:13px;color:#888;margin-top:18px">Submitted ${esc(lead.submitted_at)} from cashwrightconstruction.com</p>`;
+
+  const text = rows.map(([k, v]) => k + ': ' + v).join('\n');
+
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + RESEND_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: LEAD_FROM,
+      to: [LEAD_TO],
+      reply_to: lead.email,
+      subject: `New inspection request: ${lead.first_name} ${lead.last_name}, ${lead.service}`,
+      html,
+      text
+    })
+  });
+
+  if (!r.ok) {
+    const detail = await r.text().catch(() => '');
+    console.error('[lead] resend failed', r.status, detail.slice(0, 400));
+    return { sent: false, reason: 'resend_' + r.status };
+  }
+  return { sent: true };
+}
+
+function handleLead(req, res) {
+  const ip = clientIp(req);
+  if (rateLimited(ip)) return jsonRes(res, 429, { ok: false, error: 'Too many requests. Please call us instead.' });
+
+  let size = 0;
+  const chunks = [];
+  req.on('data', c => {
+    size += c.length;
+    if (size > MAX_BODY) { req.destroy(); return; }
+    chunks.push(c);
+  });
+
+  req.on('end', async () => {
+    let body;
+    try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+    catch { return jsonRes(res, 400, { ok: false, error: 'Malformed request.' }); }
+
+    // honeypot: pretend success, drop it
+    if (body.company) { console.log('[lead] honeypot triggered, dropped'); return jsonRes(res, 200, { ok: true }); }
+
+    const lead = {
+      first_name: clean(body.first_name, 80),
+      last_name: clean(body.last_name, 80),
+      phone: clean(body.phone, 40),
+      email: clean(body.email, 160),
+      address: clean(body.address, 240),
+      service: clean(body.service, 80),
+      urgency: clean(body.urgency, 80),
+      message: clean(body.message, 2000),
+      submitted_at: new Date().toISOString()
+    };
+
+    const missing = ['first_name', 'last_name', 'phone', 'email', 'address', 'service'].filter(k => !lead[k]);
+    if (missing.length) return jsonRes(res, 400, { ok: false, error: 'Missing: ' + missing.join(', ') });
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(lead.email)) return jsonRes(res, 400, { ok: false, error: 'Invalid email.' });
+
+    recordHit(ip);
+
+    // log first, so the lead survives any mail failure
+    console.log('[lead] ' + JSON.stringify(lead));
+
+    let result = { sent: false, reason: 'error' };
+    try { result = await sendLead(lead); }
+    catch (e) { console.error('[lead] send threw', e && e.message); }
+
+    // the submission is captured either way, so the visitor sees success
+    jsonRes(res, 200, { ok: true, emailed: result.sent });
+  });
+
+  req.on('error', () => { if (!res.headersSent) jsonRes(res, 400, { ok: false, error: 'Request error.' }); });
+}
+
 const server = http.createServer((req, res) => {
   securityHeaders(res);
 
+  // health check for Railway
   if (req.url === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     return res.end('ok');
+  }
+
+  if (req.url === '/api/inspection') {
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'text/plain', Allow: 'POST' });
+      return res.end('Method not allowed');
+    }
+    return handleLead(req, res);
   }
 
   let urlPath;
@@ -56,6 +218,7 @@ const server = http.createServer((req, res) => {
 
   if (urlPath.endsWith('/')) urlPath += 'index.html';
 
+  // resolve and confine to ROOT, blocks ../ traversal
   const filePath = path.resolve(ROOT, '.' + urlPath);
   if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
@@ -63,6 +226,7 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(filePath, (err, stat) => {
+    // unknown path falls back to the single page
     if (err || !stat.isFile()) return sendFile(res, path.join(ROOT, 'index.html'), 200);
     sendFile(res, filePath, 200, stat);
   });
@@ -93,5 +257,6 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log('Cashwright site listening on ' + PORT);
 });
 
+// let Railway restart cleanly
 process.on('SIGTERM', () => server.close(() => process.exit(0)));
 process.on('SIGINT', () => server.close(() => process.exit(0)));
