@@ -95,6 +95,18 @@ const esc = s => String(s == null ? '' : s)
 
 const clean = (s, max) => String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 
+// Cloudflare's REST API does not accept "Name <addr@example.com>" strings.
+// Named addresses must be {address, name} objects; plain addresses stay strings.
+function addr(value) {
+  const v = String(value || '').trim();
+  const m = v.match(/^(.*?)\s*<([^>]+)>$/);
+  if (m && m[2]) {
+    const name = m[1].replace(/^["']|["']$/g, '').trim();
+    return name ? { address: m[2].trim(), name } : m[2].trim();
+  }
+  return v;
+}
+
 function jsonRes(res, status, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(body) });
@@ -139,8 +151,8 @@ async function sendLead(lead) {
       signal: controller.signal,
       headers: { Authorization: 'Bearer ' + CF_API_TOKEN, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        to: LEAD_TO,
-        from: LEAD_FROM,
+        to: addr(LEAD_TO),
+        from: addr(LEAD_FROM),
         reply_to: lead.email,
         subject: `New inspection request: ${lead.first_name} ${lead.last_name}, ${lead.service}`,
         html,
@@ -148,12 +160,26 @@ async function sendLead(lead) {
       })
     });
 
-    if (!r.ok) {
-      const detail = await r.text().catch(() => '');
-      console.error('[lead] cloudflare send failed', r.status, detail.slice(0, 500));
-      return { sent: false, reason: 'cf_' + r.status };
+    // NOTE: the Cloudflare v4 API returns HTTP 200 even when the call fails,
+    // with success:false and an errors array. Checking r.ok alone is not enough.
+    const bodyText = await r.text().catch(() => '');
+    let payload = null;
+    try { payload = JSON.parse(bodyText); } catch { /* non JSON response */ }
+
+    const failed = !r.ok || (payload && payload.success === false);
+    if (failed) {
+      const detail = payload && Array.isArray(payload.errors) && payload.errors.length
+        ? payload.errors.map(e => `${e.code}: ${e.message}`).join('; ')
+        : bodyText.slice(0, 500);
+      console.error('[lead] cloudflare send FAILED', r.status, detail);
+      return { sent: false, reason: 'cf_' + r.status, detail };
     }
-    return { sent: true };
+
+    const id = payload && payload.result
+      ? (payload.result.message_id || payload.result.id || '')
+      : '';
+    console.log('[lead] cloudflare accepted' + (id ? ', message id ' + id : ''));
+    return { sent: true, id };
   } catch (e) {
     console.error('[lead] cloudflare send error', e && e.name, e && e.message);
     return { sent: false, reason: 'network' };
