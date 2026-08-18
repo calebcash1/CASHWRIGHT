@@ -35,22 +35,32 @@ not count), drops honeypot hits, then logs the lead before attempting to email
 it. If mail fails the lead is still in the Railway logs, so a submission can
 never vanish silently.
 
-Set these in Railway > Variables to turn on email delivery:
+Delivery goes through **Cloudflare Email Sending** (REST API) from the verified
+subdomain `send.cashwrightconstruction.com`. The customer's address is set as
+`reply_to`, so replying to a lead notification answers the customer directly.
 
-| Variable | Value |
-| --- | --- |
-| `RESEND_API_KEY` | from resend.com/api-keys |
-| `LEAD_TO` | calebcash4k@gmail.com |
-| `LEAD_FROM` | `Cashwright Site <leads@send.cashwrightconstruction.com>` |
+Railway variables:
 
-Until `RESEND_API_KEY` is set the endpoint returns `{"ok":true,"emailed":false}`
-and the lead lands in the Railway deploy logs only.
+| Variable | Required | Default |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | yes | none, must be set |
+| `CF_ACCOUNT_ID` | no | the Cashwright Cloudflare account id |
+| `LEAD_TO` | no | calebcash4k@gmail.com |
+| `LEAD_FROM` | no | `Cashwright Site <leads@send.cashwrightconstruction.com>` |
+
+Create the token in Cloudflare with the **Email Sending: Edit** permission.
+Until `CLOUDFLARE_API_TOKEN` is set the endpoint returns
+`{"ok":true,"emailed":false}` and the lead lands in the Railway deploy logs only.
 
 ## Email
 
-`hello@cashwrightconstruction.com` forwards to calebcash4k@gmail.com through
-Cloudflare Email Routing. Routing is inbound only, which is why outbound lead
-mail goes through Resend on a separate subdomain to keep the SPF records apart.
+Two separate Cloudflare services, deliberately kept apart:
+
+- **Inbound**: Email Routing forwards `hello@cashwrightconstruction.com` to
+  calebcash4k@gmail.com. MX, SPF and DKIM live on the apex domain.
+- **Outbound**: Email Sending is onboarded on `send.cashwrightconstruction.com`
+  with its own SPF and DKIM. Using a subdomain avoids an SPF collision with the
+  inbound records, since a domain may only carry one SPF record.
 
 ## Still to replace before launch
 

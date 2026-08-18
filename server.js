@@ -41,19 +41,27 @@ function securityHeaders(res) {
 /* ------------------------------------------------------------------
    Lead intake: POST /api/inspection
 
-   Emails the submission to LEAD_TO via Resend, and ALWAYS writes it to
-   the server log first. If the mail send fails or no API key is set, the
-   lead still exists in the Railway logs, so a submission can never vanish
-   silently. Set these in Railway > Variables:
+   Emails the submission to LEAD_TO through Cloudflare Email Sending, and
+   ALWAYS writes it to the server log first. If the mail send fails or no
+   token is set, the lead still exists in the Railway logs, so a submission
+   can never vanish silently.
 
-     RESEND_API_KEY   from resend.com/api-keys
-     LEAD_TO          where leads are delivered
-     LEAD_FROM        verified sender, e.g. leads@cashwrightconstruction.com
+   Sender domain send.cashwrightconstruction.com is onboarded in
+   Cloudflare Email Sending with its own SPF and DKIM, kept separate from
+   the apex records that Cloudflare Email Routing uses for inbound mail.
+
+   Set these in Railway > Variables:
+
+     CLOUDFLARE_API_TOKEN   token with the Email Sending: Edit permission
+     CF_ACCOUNT_ID          Cloudflare account id (defaults below)
+     LEAD_TO                where leads are delivered
+     LEAD_FROM              sender on the verified subdomain
 ------------------------------------------------------------------- */
 
-const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
-const LEAD_TO = process.env.LEAD_TO || 'hello@cashwrightconstruction.com';
-const LEAD_FROM = process.env.LEAD_FROM || 'Cashwright Site <leads@cashwrightconstruction.com>';
+const CF_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN || '';
+const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID || 'a0cd635ecb0fa4d0f7f77824c7777c1d';
+const LEAD_TO = process.env.LEAD_TO || 'calebcash4k@gmail.com';
+const LEAD_FROM = process.env.LEAD_FROM || 'Cashwright Site <leads@send.cashwrightconstruction.com>';
 
 const MAX_BODY = 20 * 1024;          // 20KB
 const RATE_MAX = 5;                  // submissions
@@ -94,10 +102,11 @@ function jsonRes(res, status, obj) {
 }
 
 async function sendLead(lead) {
-  if (!RESEND_API_KEY) {
-    console.warn('[lead] NO RESEND_API_KEY SET, lead logged only, not emailed');
-    return { sent: false, reason: 'no_api_key' };
+  if (!CF_API_TOKEN) {
+    console.warn('[lead] NO CLOUDFLARE_API_TOKEN SET, lead logged only, not emailed');
+    return { sent: false, reason: 'no_api_token' };
   }
+
   const rows = [
     ['Name', lead.first_name + ' ' + lead.last_name],
     ['Phone', lead.phone],
@@ -107,6 +116,7 @@ async function sendLead(lead) {
     ['Timeline', lead.urgency],
     ['Notes', lead.message || '(none)']
   ];
+
   const html =
     '<h2 style="font-family:sans-serif;margin:0 0 14px">New inspection request</h2>' +
     '<table style="font-family:sans-serif;font-size:15px;border-collapse:collapse">' +
@@ -114,29 +124,42 @@ async function sendLead(lead) {
       `<tr><td style="padding:6px 16px 6px 0;color:#666;vertical-align:top"><b>${esc(k)}</b></td>` +
       `<td style="padding:6px 0">${esc(v)}</td></tr>`).join('') +
     '</table>' +
-    `<p style="font-family:sans-serif;font-size:13px;color:#888;margin-top:18px">Submitted ${esc(lead.submitted_at)} from cashwrightconstruction.com</p>`;
+    `<p style="font-family:sans-serif;font-size:13px;color:#888;margin-top:18px">Submitted ${esc(lead.submitted_at)} from cashwrightconstruction.com. Reply to this email to answer the customer directly.</p>`;
 
   const text = rows.map(([k, v]) => k + ': ' + v).join('\n');
 
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + RESEND_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: LEAD_FROM,
-      to: [LEAD_TO],
-      reply_to: lead.email,
-      subject: `New inspection request: ${lead.first_name} ${lead.last_name}, ${lead.service}`,
-      html,
-      text
-    })
-  });
+  const url = 'https://api.cloudflare.com/client/v4/accounts/' + CF_ACCOUNT_ID + '/email/sending/send';
 
-  if (!r.ok) {
-    const detail = await r.text().catch(() => '');
-    console.error('[lead] resend failed', r.status, detail.slice(0, 400));
-    return { sent: false, reason: 'resend_' + r.status };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { Authorization: 'Bearer ' + CF_API_TOKEN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        to: LEAD_TO,
+        from: LEAD_FROM,
+        reply_to: lead.email,
+        subject: `New inspection request: ${lead.first_name} ${lead.last_name}, ${lead.service}`,
+        html,
+        text
+      })
+    });
+
+    if (!r.ok) {
+      const detail = await r.text().catch(() => '');
+      console.error('[lead] cloudflare send failed', r.status, detail.slice(0, 500));
+      return { sent: false, reason: 'cf_' + r.status };
+    }
+    return { sent: true };
+  } catch (e) {
+    console.error('[lead] cloudflare send error', e && e.name, e && e.message);
+    return { sent: false, reason: 'network' };
+  } finally {
+    clearTimeout(timer);
   }
-  return { sent: true };
 }
 
 function handleLead(req, res) {
