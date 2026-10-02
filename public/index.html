@@ -3,142 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashwright Construction | Roofing &amp; Exteriors in Louisville, KY and Nashville, TN</title>
+<title>Cashwright Construction | Software for construction teams</title>
 
 <!--
-  ============================================================
-  CASHWRIGHT CONSTRUCTION - cashwrightconstruction.com
+  CASHWRIGHT CONSTRUCTION LLC - cashwrightconstruction.com
   Single-file site. Nothing external except Google Fonts.
-
-  STILL TO REPLACE BEFORE LAUNCH (search for each string):
-    (555) 014-2200      phone, appears in header, hero, form, footer, schema
-    5550142200          tel: href digits
-    2016                year founded, used in the schema
-
-  ALREADY REAL:
-    hello@cashwrightconstruction.com   routed via Cloudflare Email Routing
-    Louisville, KY and Nashville, TN   service areas, see #area and the schema
-
-  REMOVED ON PURPOSE:
-    license number      omitted until the license is issued. The FAQ and footer
-                        say "licensed and insured" without a number. Add the
-                        number to the footer .lic line and the FAQ answer later.
-  ============================================================
+  The company makes software for construction teams. No service areas, no phone:
+  the contact is hello@cashwrightconstruction.com, routed by Cloudflare Email Routing.
 -->
 
-<meta name="description" content="Cashwright Construction builds and replaces roofs, siding, gutters, and windows in Louisville, KY and Nashville, TN. Licensed, insured, and free inspections. Built to be kept.">
+<meta name="description" content="Cashwright Construction LLC builds software for construction teams, starting with The Roof Guys App: canvassing, inspections, jobs, documents, production and pay in one app.">
 <meta name="theme-color" content="#12171C">
 <link rel="canonical" href="https://cashwrightconstruction.com/">
-
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cashwrightconstruction.com/">
 <meta property="og:site_name" content="Cashwright Construction">
-<meta property="og:title" content="Cashwright Construction | Roofing &amp; Exteriors in Louisville and Nashville">
-<meta property="og:description" content="Roofing, siding, gutters, and windows done to a standard you can hand down. Serving Louisville, KY and Nashville, TN. Free inspection, honest scope, work that outlives the warranty.">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Cashwright Construction | Software for construction teams">
+<meta property="og:description" content="Field and office software for the trades, built alongside the teams that use it.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312171C'/%3E%3Cpath d='M32 6 L55 18 V45 L32 57 L9 45 V18 Z' stroke='%23F2EEE6' stroke-width='3.4' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M18 39 L32 23 L46 39' stroke='%23F2EEE6' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M32 23 V45 M23 45 H41' stroke='%23B8873B' stroke-width='4.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312171C'/%3E%3Cpath d='M32 6 L55 18 V45 L32 57 L9 45 V18 Z' stroke='%23F2EEE6' stroke-width='3.4' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 23 L15 32 L24 41 M40 23 L49 32 L40 41' stroke='%23F2EEE6' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M35.5 18 L28.5 46' stroke='%23B8873B' stroke-width='4.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-/* ============ TOKENS ============ */
 :root{
-  --ink:#07090A;
-  --slate:#12171C;
-  --slate-2:#1A2229;
-  --petrol:#1B2A33;
-  --petrol-2:#22343F;
-  --brass:#B8873B;
-  --brass-deep:#7A5D22;
-  --brass-lt:#D0A24E;
-  --bone:#F2EEE6;
-  --bone-2:#E7E1D5;
-  --fog:#8A949D;
-  --fog-2:#828C95;
-  --line:#1F282F;
-  --line-bone:#D6CFC0;
-
+  --ink:#07090A; --slate:#12171C; --slate-2:#1A2229; --petrol:#1B2A33;
+  --brass:#B8873B; --brass-deep:#7A5D22; --brass-lt:#D0A24E;
+  --bone:#F2EEE6; --fog:#8A949D; --fog-2:#828C95; --line:#1F282F; --line-bone:#D6CFC0;
   --display:'Archivo',system-ui,-apple-system,sans-serif;
   --body:'Outfit',system-ui,-apple-system,sans-serif;
-
-  --shell:1180px;
-  --pad:clamp(20px,5vw,40px);
-  --r:16px;
+  --shell:1180px; --pad:clamp(20px,5vw,40px); --r:16px;
 }
-
-/* ============ BASE ============ */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{
-  margin:0;background:var(--ink);color:var(--bone);
-  font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-img{max-width:100%;display:block}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-h1,h2,h3,h4{font-family:var(--display);font-weight:800;letter-spacing:-.028em;line-height:1.04;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.028em;line-height:1.04;margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 :focus-visible{outline:2.5px solid var(--brass-lt);outline-offset:3px;border-radius:4px}
-
 .shell{max-width:var(--shell);margin:0 auto;padding-inline:var(--pad)}
 .sec{padding-block:clamp(64px,9vw,116px)}
-
-.kicker{
-  font-family:var(--display);font-size:11px;font-weight:600;
-  letter-spacing:.26em;text-transform:uppercase;color:var(--brass);
-  display:flex;align-items:center;gap:12px;margin-bottom:18px;
-}
+.kicker{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .kicker::before{content:"";width:26px;height:1.5px;background:var(--brass);flex:none}
-.kicker.ctr{justify-content:center}
 .h2{font-size:clamp(30px,5.2vw,50px)}
 .lede{color:var(--fog);font-size:clamp(16px,2vw,19px);max-width:60ch;margin-top:18px}
-.on-bone .lede{color:#5F5A50}
-.on-bone .kicker{color:var(--brass-deep)}
-.on-bone .kicker::before{background:var(--brass-deep)}
+.on-bone .kicker{color:var(--brass-deep)} .on-bone .kicker::before{background:var(--brass-deep)}
 
-/* ============ BUTTONS ============ */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  font-family:var(--display);font-weight:700;font-size:14.5px;
-  letter-spacing:.02em;padding:15px 26px;border-radius:9px;
-  transition:transform .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease;
-  white-space:nowrap;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.02em;padding:15px 26px;border-radius:9px;transition:transform .16s ease,background .16s ease,border-color .16s ease;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0)}
 .btn-brass{background:var(--brass);color:#1A1204;box-shadow:0 8px 22px -12px rgba(184,135,59,.9)}
 .btn-brass:hover{background:var(--brass-lt)}
 .btn-ghost{border:1.5px solid rgba(242,238,230,.28);color:var(--bone)}
 .btn-ghost:hover{border-color:var(--bone);background:rgba(242,238,230,.07)}
-.btn-dark{background:var(--slate);color:var(--bone)}
-.btn-dark:hover{background:var(--petrol)}
 .btn-lg{padding:18px 34px;font-size:16px}
 .btn svg{flex:none}
 
-/* ============ HEADER ============ */
-header{
-  position:sticky;top:0;z-index:60;
-  background:rgba(7,9,10,.72);backdrop-filter:blur(14px) saturate(1.4);
-  border-bottom:1px solid transparent;transition:border-color .25s,background .25s;
-}
+header{position:sticky;top:0;z-index:60;background:rgba(7,9,10,.72);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
 header.stuck{border-bottom-color:var(--line);background:rgba(7,9,10,.94)}
 .bar{display:flex;align-items:center;gap:26px;height:76px}
 .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
 .brand .wm{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.035em;text-transform:uppercase;line-height:1}
 .brand .wm span{font-weight:400}
-.brand .wm small{display:block;font-size:6.5px;letter-spacing:.34em;font-weight:500;color:var(--fog-2);margin-top:4px}
+.brand .wm small{display:block;font-size:6.5px;letter-spacing:.2em;font-weight:500;color:var(--fog-2);margin-top:4px}
 nav{display:flex;gap:28px;align-items:center}
 nav a{font-size:14.5px;font-weight:400;color:#B4BDC4;transition:color .16s;position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1.5px;background:var(--brass);transition:right .22s ease}
-nav a:hover{color:var(--bone)}
-nav a:hover::after{right:0}
-.hdr-cta{display:flex;align-items:center;gap:16px}
-.hdr-tel{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.01em}
-.hdr-tel small{display:block;font-family:var(--body);font-weight:300;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog-2)}
+nav a:hover{color:var(--bone)} nav a:hover::after{right:0}
 .burger{display:none;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px}
 .burger i{display:block;width:18px;height:1.6px;background:var(--bone);position:relative;transition:.2s}
 .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:1.6px;background:var(--bone);transition:.2s}
@@ -147,74 +80,41 @@ nav a:hover::after{right:0}
 .burger[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}
 .burger[aria-expanded="true"] i::after{top:0;transform:rotate(-45deg)}
 
-/* ============ HERO ============ */
 .hero{position:relative;overflow:hidden;background:var(--slate);isolation:isolate}
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:-2;
-  background:
-    radial-gradient(120% 90% at 78% 8%, rgba(184,135,59,.20), transparent 58%),
-    radial-gradient(110% 100% at 8% 100%, rgba(27,42,51,.95), transparent 62%),
-    linear-gradient(180deg,#141A20 0%,#0D1216 100%);
-}
-.hero::after{
-  content:"";position:absolute;inset:0;z-index:-1;opacity:.055;
-  background-image:linear-gradient(rgba(242,238,230,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(242,238,230,.9) 1px,transparent 1px);
-  background-size:74px 74px;
-  -webkit-mask-image:radial-gradient(90% 70% at 50% 20%,#000 25%,transparent 78%);
-  mask-image:radial-gradient(90% 70% at 50% 20%,#000 25%,transparent 78%);
-}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 90% at 78% 8%,rgba(184,135,59,.20),transparent 58%),radial-gradient(110% 100% at 8% 100%,rgba(27,42,51,.95),transparent 62%),linear-gradient(180deg,#141A20 0%,#0D1216 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.055;background-image:linear-gradient(rgba(242,238,230,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(242,238,230,.9) 1px,transparent 1px);background-size:74px 74px;-webkit-mask-image:radial-gradient(90% 70% at 50% 20%,#000 25%,transparent 78%);mask-image:radial-gradient(90% 70% at 50% 20%,#000 25%,transparent 78%)}
 .hero-in{padding-block:clamp(66px,10vw,124px) clamp(56px,8vw,92px);position:relative}
 .hero-mark{position:absolute;right:-6%;top:-4%;width:min(46vw,520px);opacity:.055;color:var(--bone);pointer-events:none}
-.hero h1{font-size:clamp(40px,7.6vw,82px);font-weight:900;letter-spacing:-.042em;max-width:16ch}
+.hero h1{font-size:clamp(40px,7.2vw,78px);font-weight:900;letter-spacing:-.042em;max-width:17ch}
 .hero h1 em{font-style:normal;font-weight:300;color:var(--brass-lt)}
-.hero-sub{color:#A9B3BB;font-size:clamp(17px,2.1vw,20.5px);max-width:54ch;margin-top:24px;line-height:1.62}
+.hero-sub{color:#A9B3BB;font-size:clamp(17px,2.1vw,20.5px);max-width:56ch;margin-top:24px;line-height:1.62}
 .hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-.hero-note{font-size:13.5px;color:var(--fog-2);margin-top:16px;display:flex;align-items:center;gap:8px}
-
-.trust{
-  border-top:1px solid rgba(242,238,230,.1);
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(242,238,230,.1);
-  position:relative;z-index:1;
-}
+.trust{border-top:1px solid rgba(242,238,230,.1);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(242,238,230,.1)}
 .trust div{background:#0F1418;padding:24px var(--pad);display:flex;flex-direction:column;gap:5px}
-.trust b{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.03em;color:var(--bone)}
+.trust b{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.03em}
 .trust span{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog-2)}
-.trust-wrap{max-width:var(--shell);margin:0 auto}
 
-/* ============ MARQUEE STRIP ============ */
 .strip{background:var(--brass);color:#1A1204;overflow:hidden;padding:13px 0}
-.strip-tr{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
+.strip-tr{display:flex;width:max-content;animation:slide 34s linear infinite}
 .strip-tr span{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
 .strip-tr span::after{content:"";width:5px;height:5px;background:#1A1204;transform:rotate(45deg);opacity:.5}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.strip-tr{animation:none}}
 
-/* ============ SERVICES ============ */
-.svc-head{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;margin-bottom:44px}
-.pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.pillar{
-  background:linear-gradient(165deg,#141A20,#0C1115);border:1px solid var(--line);
-  border-radius:var(--r);padding:36px 32px 32px;position:relative;overflow:hidden;
-  transition:border-color .22s,transform .22s;
-}
-.pillar::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--brass),transparent)}
-.pillar:hover{border-color:#33414C;transform:translateY(-3px)}
-.pillar-n{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:.2em;color:var(--brass);margin-bottom:20px;display:block}
-.pillar h3{font-size:clamp(25px,3.2vw,33px)}
-.pillar h3 span{font-weight:300;color:var(--fog)}
-.pillar > p{color:var(--fog);font-size:16px;margin-top:14px;max-width:44ch}
-.pillar ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
-.pillar li{font-size:14.5px;color:#BCC5CB;display:flex;align-items:flex-start;gap:9px;line-height:1.4}
-.pillar li::before{content:"";width:6px;height:6px;margin-top:7px;flex:none;background:var(--brass);transform:rotate(45deg)}
+.app-head{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;margin-bottom:44px}
+.app-card{background:linear-gradient(165deg,#141A20,#0C1115);border:1px solid var(--line);border-radius:var(--r);padding:36px 32px 32px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.app-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--brass),transparent)}
+.app-card .n{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:.2em;color:var(--brass);margin-bottom:16px;display:block}
+.app-card h3{font-size:clamp(25px,3.2vw,33px)}
+.app-card h3 span{font-weight:300;color:var(--fog)}
+.app-card p{color:var(--fog);font-size:16px;margin-top:12px;max-width:58ch}
+.app-card .links{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.mod{background:#0D1216;border:1px solid var(--line);border-radius:13px;padding:24px 22px}
+.mod svg{color:var(--fog);margin-bottom:14px}
+.mod b{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:-.01em;margin-bottom:6px}
+.mod p{font-size:14px;color:var(--fog-2);line-height:1.55}
 
-.subs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
-.sub{background:#0D1216;border:1px solid var(--line);border-radius:13px;padding:24px 20px;transition:background .2s,border-color .2s}
-.sub:hover{background:#111820;border-color:#2C3841}
-.sub svg{color:var(--brass);margin-bottom:14px}
-.sub b{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:-.01em;margin-bottom:6px}
-.sub p{font-size:13.5px;color:var(--fog-2);line-height:1.5}
-
-/* ============ PROMISE (bone) ============ */
 .bone{background:var(--bone);color:var(--slate)}
 .promise{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,6vw,80px);align-items:center}
 .promise h2 em{font-style:normal;font-weight:300;color:var(--brass-deep)}
@@ -225,173 +125,55 @@ nav a:hover::after{right:0}
 .pr-item b{display:block;font-family:var(--display);font-weight:700;font-size:17.5px;letter-spacing:-.015em;margin-bottom:5px}
 .pr-item p{margin:0;font-size:15px;color:#6B6559;line-height:1.55}
 
-/* ============ PROCESS ============ */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;position:relative}
 .steps::before{content:"";position:absolute;top:27px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}
 .step{padding-right:28px;position:relative}
-.step .dot{
-  width:54px;height:54px;border-radius:50%;background:var(--ink);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;
-  font-size:16px;color:var(--brass);position:relative;z-index:1;margin-bottom:22px;
-}
+.step .dot{width:54px;height:54px;border-radius:50%;background:var(--ink);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:16px;color:var(--brass);position:relative;z-index:1;margin-bottom:22px}
 .step:first-child .dot{background:var(--brass);color:#1A1204;border-color:var(--brass)}
 .step h3{font-size:19.5px;margin-bottom:9px}
 .step p{font-size:14.5px;color:var(--fog);line-height:1.6}
 
-/* ============ DIVISIONS ============ */
-.divs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.dv{
-  background:linear-gradient(170deg,#162027,#0E1418);border:1px solid var(--line);
-  border-radius:var(--r);padding:28px 24px;transition:transform .22s,border-color .22s;
-  display:flex;flex-direction:column;align-items:flex-start;
-}
-.dv:hover{transform:translateY(-4px);border-color:#33414C}
-.dv.now{background:linear-gradient(170deg,#1F303A,#152029);border-color:#3A4C58}
-.dv svg{color:var(--bone);margin-bottom:20px}
-.dv .p{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
-.dv .p span{font-weight:400}
-.dv .s{display:block;font-family:var(--display);font-size:9.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-top:8px}
-.dv small{display:block;font-size:13.5px;color:#98A2AA;margin-top:14px;line-height:1.55}
-.dv .tag{display:inline-block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;border-radius:20px;margin-top:auto;padding-top:5px;transform:translateY(0)}
-.dv small{margin-bottom:20px}
-.dv .tag.a{background:rgba(184,135,59,.16);color:var(--brass-lt)}
-.dv .tag.b{background:rgba(242,238,230,.07);color:var(--fog-2)}
-
-/* ============ PROOF ============ */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.q{background:#0D1216;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column}
-.q .stars{color:var(--brass);letter-spacing:3px;font-size:14px;margin-bottom:16px}
-.q blockquote{margin:0;font-size:16px;line-height:1.66;color:#C6CED4;font-weight:300}
-.q blockquote::before{content:"\201C"}
-.q blockquote::after{content:"\201D"}
-.q .by{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:12px}
-.q .av{width:38px;height:38px;border-radius:50%;background:var(--petrol);color:var(--brass-lt);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:14px;flex:none}
-.q .by b{display:block;font-family:var(--display);font-weight:600;font-size:14.5px}
-.q .by span{font-size:12.5px;color:var(--fog-2)}
-
-/* ============ AREA ============ */
-.area{background:var(--petrol);border-radius:var(--r);padding:clamp(34px,5vw,56px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,60px);align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chips span{border:1px solid rgba(242,238,230,.2);border-radius:30px;padding:8px 17px;font-size:14px;color:#CBD4DA}
-.chips span.more{border-style:dashed;color:var(--brass-lt);border-color:rgba(208,162,78,.5)}
-.markets{display:grid;gap:28px}
-.market .mk{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--bone);margin-bottom:14px}
-.market .mk svg{color:var(--brass-lt);flex:none}
-.market .mk i{flex:1;height:1px;background:rgba(242,238,230,.16);font-style:normal}
-
-/* ============ FORM ============ */
-.quote{background:var(--bone);color:var(--slate)}
-.qgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,72px);align-items:start}
-.qgrid h2 em{font-style:normal;font-weight:300;color:var(--brass-deep)}
-.qbullets{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px}
-.qbullets li{display:flex;gap:13px;font-size:15.5px;color:#5F5A50;line-height:1.5}
-.qbullets svg{color:var(--brass-deep);flex:none;margin-top:2px}
-.qcall{margin-top:34px;padding-top:26px;border-top:1px solid var(--line-bone)}
-.qcall span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#76705F}
-.qcall a{display:block;font-family:var(--display);font-weight:800;font-size:clamp(26px,3.6vw,34px);letter-spacing:-.035em;margin-top:6px;color:var(--slate)}
-.qcall a:hover{color:var(--brass-deep)}
-
-form{background:#FBF9F4;border:1px solid var(--line-bone);border-radius:var(--r);padding:clamp(26px,3.6vw,38px);box-shadow:0 24px 60px -40px rgba(18,23,28,.5)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.f{margin-bottom:16px}
-.f label{display:block;font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6B6559;margin-bottom:8px}
-.f label .req{color:var(--brass-deep)}
-.f input,.f select,.f textarea{
-  width:100%;font-family:var(--body);font-size:16px;font-weight:400;color:var(--slate);
-  background:#fff;border:1px solid var(--line-bone);border-radius:9px;padding:13px 15px;
-  transition:border-color .16s,box-shadow .16s;
-}
-.f textarea{resize:vertical;min-height:96px}
-.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6559' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(184,135,59,.16)}
-.f input:user-invalid,.f textarea:user-invalid{border-color:#B4442E}
-.err{display:none;font-size:12.5px;color:#B4442E;margin-top:6px}
-.f.bad .err{display:block}
-.f.bad input,.f.bad select{border-color:#B4442E}
-form .btn{width:100%;margin-top:6px;white-space:normal;text-align:center}
-.fineprint{font-size:12.5px;color:#76705F;margin-top:14px;text-align:center;line-height:1.5}
-.formerr{display:none;margin-top:14px;padding:12px 14px;border-radius:9px;background:#FBEAE6;border:1px solid #E0B4A9;color:#8C2F19;font-size:14px;line-height:1.5;text-align:center}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sent{display:none;text-align:center;padding:26px 10px}
-.sent svg{color:var(--brass-deep);margin:0 auto 18px}
-.sent h3{font-size:24px;margin-bottom:10px}
-.sent p{color:#6B6559;font-size:15.5px;max-width:38ch;margin:0 auto}
-form.done .fields{display:none}
-form.done .sent{display:block}
-
-/* ============ FAQ ============ */
-.faq{display:grid;gap:12px;margin-top:44px;max-width:900px}
-details{background:#0D1216;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
-details[open]{border-color:#2C3841}
-summary{
-  list-style:none;cursor:pointer;padding:22px 26px;display:flex;align-items:center;gap:18px;
-  font-family:var(--display);font-weight:600;font-size:16.5px;letter-spacing:-.01em;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";margin-left:auto;flex:none;width:11px;height:11px;border-right:1.8px solid var(--brass);border-bottom:1.8px solid var(--brass);transform:rotate(45deg) translateY(-3px);transition:transform .22s}
-details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
-details .ans{padding:0 26px 24px 26px;color:var(--fog);font-size:15.5px;line-height:1.68;max-width:72ch}
-
-/* ============ CTA BAND ============ */
 .band{background:var(--slate);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .band::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 140% at 85% 50%,rgba(184,135,59,.16),transparent 60%)}
 .band-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:30px;justify-content:space-between;padding-block:clamp(44px,6vw,68px)}
-.band h2{font-size:clamp(26px,4vw,40px);max-width:18ch}
+.band h2{font-size:clamp(26px,4vw,40px);max-width:20ch}
+.band .mail{display:block;font-family:var(--display);font-weight:700;font-size:clamp(17px,2.4vw,22px);letter-spacing:-.01em;color:var(--brass-lt);margin-top:12px;word-break:break-all}
 
-/* ============ FOOTER ============ */
 footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
-.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.4fr .8fr;gap:40px}
 .fbrand .wm{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.035em;text-transform:uppercase;line-height:1}
 .fbrand .wm span{font-weight:400}
-.fbrand .tag{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--fog-2);margin-top:10px}
+.fbrand .tag{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog-2);margin-top:10px}
 .fbrand p{color:var(--fog-2);font-size:14.5px;margin-top:20px;max-width:36ch}
 .fcol b{display:block;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fog-2);margin-bottom:18px}
-.fcol a,.fcol p{display:block;font-size:14.5px;color:#A7B0B7;margin-bottom:11px;transition:color .16s}
+.fcol a,.fcol p{display:block;font-size:14.5px;color:#A7B0B7;margin-bottom:11px;transition:color .16s;overflow-wrap:anywhere}
 .fcol a:hover{color:var(--brass-lt)}
 .fbot{border-top:1px solid var(--line);margin-top:52px;padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:13px;color:var(--fog-2)}
-.fbot .lic{letter-spacing:.06em}
 
-/* ============ STICKY MOBILE CTA ============ */
-.mob{
-  display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
-  background:rgba(7,9,10,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
-  padding:11px 14px calc(11px + env(safe-area-inset-bottom));gap:10px;
-}
-.mob .btn{flex:1;padding:14px 10px;font-size:14px}
-
-/* ============ REVEAL ============ */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-/* ============ RESPONSIVE ============ */
 @media(max-width:1020px){
-  .svc-head,.promise,.qgrid,.area{grid-template-columns:1fr}
-  .subs{grid-template-columns:repeat(2,1fr)}
-  .divs{grid-template-columns:repeat(2,1fr)}
-  .quotes{grid-template-columns:1fr}
+  .app-head,.promise{grid-template-columns:1fr}
+  .mods{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr 1fr;gap:36px 20px}
   .steps::before{display:none}
   .step{padding-right:0}
+  .fgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:860px){
-  nav,.hdr-tel{display:none}
+  nav{display:none}
   .burger{display:flex}
-  nav.open{
-    display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;
-    align-items:stretch;gap:0;background:#0B0F12;border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;
-  }
+  nav.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0B0F12;border-bottom:1px solid var(--line);padding:8px var(--pad) 20px}
   nav.open a{padding:15px 0;border-bottom:1px solid var(--slate-2);font-size:16px}
   nav.open a::after{display:none}
-  .pillars{grid-template-columns:1fr}
   .trust{grid-template-columns:1fr 1fr}
-  .mob{display:flex}
-  body{padding-bottom:72px}
+  .app-card{grid-template-columns:1fr}
   .band-in{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:640px){
-  /* sticky bottom bar already carries the CTA, so free the header up for the menu */
-  .hdr-cta > .btn-brass{display:none}
+  .hdr-btn{display:none}
   .bar{gap:12px}
   .brand svg{width:30px;height:30px}
   .brand .wm{font-size:17px}
@@ -400,536 +182,197 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
   body{font-size:16px}
   .bar{height:66px}
   nav.open{top:66px}
-  .subs,.divs{grid-template-columns:1fr}
+  .mods{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:30px}
-  .row{grid-template-columns:1fr;gap:0}
-  .pillar ul{grid-template-columns:1fr}
   .hero-btns .btn{width:100%}
   .btn-lg{padding:16px 20px;font-size:15px}
-  .trust div{padding:20px var(--pad)}
+  .fgrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== SVG SPRITE ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="cw" viewBox="0 0 64 64">
     <path d="M32 3 L58 17 V47 L32 61 L6 47 V17 Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
-    <path d="M17 40 L32 22 L47 40" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M32 22 V46 M22 46 H42" stroke="var(--ac,#B8873B)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+    <path d="M23 22 L13 32 L23 42 M41 22 L51 32 L41 42" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M36 17 L28 47" stroke="var(--ac,#B8873B)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
   </symbol>
-  <symbol id="i-roof" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 3l10 9"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></symbol>
-  <symbol id="i-siding" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18"/></symbol>
-  <symbol id="i-gutter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M18 12v7"/><path d="M15 19h6"/></symbol>
-  <symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></symbol>
-  <symbol id="i-storm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 16a4 4 0 0 0 0-8 6 6 0 0 0-11.3 2A3.5 3.5 0 0 0 6.5 16"/><path d="M13 13l-3 5h4l-3 5"/></symbol>
-  <symbol id="i-repair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3z"/><path d="M18 3l3 3"/></symbol>
-  <symbol id="i-solar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16l-2-9H6z"/><path d="M9 6l-1 9M15 6l1 9M4.8 10.5h14.4"/><path d="M12 15v5M9 20h6"/></symbol>
-  <symbol id="i-comm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V6l7-3 7 3v15"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5l4.5 4.5L17 5"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 14.3v2.4a1.6 1.6 0 0 1-1.8 1.6 15.9 15.9 0 0 1-6.9-2.5 15.6 15.6 0 0 1-4.8-4.8A15.9 15.9 0 0 1 2 4.1 1.6 1.6 0 0 1 3.6 2.3H6a1.6 1.6 0 0 1 1.6 1.4c.1.8.3 1.5.6 2.2a1.6 1.6 0 0 1-.4 1.7l-1 1a12.8 12.8 0 0 0 4.8 4.8l1-1a1.6 1.6 0 0 1 1.7-.4c.7.3 1.4.5 2.2.6a1.6 1.6 0 0 1 1.5 1.7z"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M15 12h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18s6-5.2 6-9.5A6 6 0 0 0 4 8.5C4 12.8 10 18 10 18z"/><circle cx="10" cy="8.5" r="2.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="1.6"/><path d="M3 5.5l7 5.5 7-5.5"/></symbol>
 </defs></svg>
 
-<!-- ===== HEADER ===== -->
 <header id="top">
   <div class="shell bar">
     <a class="brand" href="#top" aria-label="Cashwright Construction home">
       <svg width="34" height="34" aria-hidden="true" style="color:#F2EEE6"><use href="#cw"/></svg>
-      <span class="wm">Cash<span>wright</span><small>Construction</small></span>
+      <span class="wm">Cash<span>wright</span><small>Construction Software Development</small></span>
     </a>
     <nav id="nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#work">Reviews</a>
-      <a href="#divisions">Company</a>
-      <a href="#area">Service Area</a>
+      <a href="#apps">Apps</a>
+      <a href="#how">How it works</a>
+      <a href="#company">Company</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="hdr-cta">
-      <a class="hdr-tel" href="tel:5550142200">(555) 014-2200<small>Mon to Sat, 7a to 7p</small></a>
-      <a class="btn btn-brass" href="#quote">Free Inspection</a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
-    </div>
+    <a class="btn btn-brass hdr-btn" href="#contact">Contact us</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
 <section class="hero">
   <div class="shell hero-in">
     <svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true" style="--ac:#F2EEE6"><use href="#cw"/></svg>
-    <p class="kicker">Roofing &amp; Exteriors &nbsp;&middot;&nbsp; Louisville &amp; Nashville</p>
-    <h1>A roof is not a repair. It is <em>the thing holding everything else up.</em></h1>
-    <p class="hero-sub">Cashwright builds roofs, siding, gutters, and windows across Louisville and Nashville, to a standard that outlasts the warranty paperwork. Free inspection, a scope you can actually read, and a crew that shows up when it says it will.</p>
+    <p class="kicker">Software for construction teams</p>
+    <h1>Field software for the trades, <em>built where the work happens.</em></h1>
+    <p class="hero-sub">Cashwright Construction builds apps for construction companies, starting with roofing. Our first runs a roofing company&rsquo;s whole day: the canvasser at the door, the rep on the roof, the office, the crews and the homeowner.</p>
     <div class="hero-btns">
-      <a class="btn btn-brass btn-lg" href="#quote">Get a free inspection <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-ghost btn-lg" href="tel:5550142200"><svg width="17" height="17" aria-hidden="true"><use href="#i-phone"/></svg> (555) 014-2200</a>
+      <a class="btn btn-brass btn-lg" href="#apps">See the app <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost btn-lg" href="mailto:hello@cashwrightconstruction.com"><svg width="17" height="17" aria-hidden="true"><use href="#i-mail"/></svg> hello@cashwrightconstruction.com</a>
     </div>
-    <p class="hero-note"><svg width="15" height="15" style="color:var(--brass)" aria-hidden="true"><use href="#i-check"/></svg> No cost, no pressure, and a written report either way.</p>
   </div>
   <div class="trust">
-    <div class="trust-in" style="display:contents">
-      <div><b>Licensed</b><span>&amp; Fully Insured</span></div>
-      <div><b>Free</b><span>Inspections</span></div>
-      <div><b>Insurance</b><span>Claims Handled</span></div>
-      <div><b>Financing</b><span>Options Available</span></div>
-    </div>
+    <div><b>Field built</b><span>with a working roofing team</span></div>
+    <div><b>Always updating</b><span>features on request</span></div>
+    <div><b>Every role</b><span>one sign-in</span></div>
+    <div><b>Phone &amp; desk</b><span>in any browser</span></div>
   </div>
 </section>
 
-<!-- ===== STRIP ===== -->
 <div class="strip" aria-hidden="true">
   <div class="strip-tr">
-    <span>Asphalt Shingle</span><span>Metal Roofing</span><span>Storm Damage</span><span>Siding</span><span>Seamless Gutters</span><span>Replacement Windows</span><span>Flat &amp; Low Slope</span><span>Built to Be Kept</span>
-    <span>Asphalt Shingle</span><span>Metal Roofing</span><span>Storm Damage</span><span>Siding</span><span>Seamless Gutters</span><span>Replacement Windows</span><span>Flat &amp; Low Slope</span><span>Built to Be Kept</span>
+    <span>Canvassing</span><span>Scheduling</span><span>Inspections</span><span>Job documents</span><span>Messages</span><span>Payroll</span><span>Production</span><span>Homeowner page</span>
+    <span>Canvassing</span><span>Scheduling</span><span>Inspections</span><span>Job documents</span><span>Messages</span><span>Payroll</span><span>Production</span><span>Homeowner page</span>
   </div>
 </div>
 
-<!-- ===== SERVICES ===== -->
-<section class="sec" id="services">
+<section class="sec" id="apps">
   <div class="shell">
-    <div class="svc-head rv">
+    <div class="app-head rv">
       <div>
-        <p class="kicker">What we do</p>
-        <h2 class="h2">Two divisions.<br>One crew standard.</h2>
+        <p class="kicker">Our apps</p>
+        <h2 class="h2">One app for the<br>whole job.</h2>
       </div>
-      <p class="lede">Roofing is where we started and where we are hardest to beat. Exteriors is the same crews, the same inspection process, applied to everything else on the outside of the house.</p>
     </div>
 
-    <div class="pillars rv">
-      <article class="pillar">
-        <span class="pillar-n">01 / Division</span>
-        <h3>Cashwright <span>Roofing</span></h3>
-        <p>Full replacements, targeted repairs, and storm work. We tear off to the deck, fix what we find, and document all of it before a single new shingle goes down.</p>
-        <ul>
-          <li>Asphalt shingle replacement</li>
-          <li>Standing seam metal</li>
-          <li>Flat and low slope systems</li>
-          <li>Leak diagnosis and repair</li>
-          <li>Decking and structural repair</li>
-          <li>Ventilation and ice barrier</li>
-        </ul>
-      </article>
-      <article class="pillar">
-        <span class="pillar-n">02 / Division</span>
-        <h3>Cashwright <span>Exteriors</span></h3>
-        <p>Siding, gutters, windows, and solar. Higher ticket, same people. Doing the roof and the envelope together is cheaper than doing them two years apart.</p>
-        <ul>
-          <li>Fiber cement and vinyl siding</li>
-          <li>Seamless gutters and guards</li>
-          <li>Replacement windows</li>
-          <li>Soffit, fascia, and trim</li>
-          <li>Solar ready roof decks</li>
-          <li>Exterior doors</li>
-        </ul>
-      </article>
-    </div>
+    <article class="app-card rv">
+      <div>
+        <span class="n">01 / App</span>
+        <h3>The Roof Guys <span>App</span></h3>
+        <p>Field and office software for a roofing company, used every day by The Roof Guys team.</p>
+      </div>
+      <div class="links">
+        <a class="btn btn-ghost" href="https://theroofguysapp.com">theroofguysapp.com</a>
+      </div>
+    </article>
 
-    <div class="subs rv">
-      <div class="sub"><svg width="26" height="26" aria-hidden="true"><use href="#i-storm"/></svg><b>Storm Damage</b><p>Hail and wind assessment, plus we meet the adjuster on site so nothing gets missed.</p></div>
-      <div class="sub"><svg width="26" height="26" aria-hidden="true"><use href="#i-repair"/></svg><b>Emergency Repair</b><p>Active leak or blown off section? Tarped and stabilized, usually same day.</p></div>
-      <div class="sub"><svg width="26" height="26" aria-hidden="true"><use href="#i-gutter"/></svg><b>Gutters</b><p>Seamless aluminum formed on site, sized to the actual roof load, not a default.</p></div>
-      <div class="sub"><svg width="26" height="26" aria-hidden="true"><use href="#i-comm"/></svg><b>Commercial</b><p>TPO, EPDM, and modified bitumen for small commercial and multifamily.</p></div>
+    <div class="mods rv">
+      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-door"/></svg><b>Canvassing</b><p>Knock, book and hand off. The appointment lands on the rep&rsquo;s calendar while the canvasser is still at the door.</p></div>
+      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-phone"/></svg><b>Sales reps</b><p>The day, the jobs, the photos, the documents and every message, on the phone.</p></div>
+      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-sheet"/></svg><b>Inspections</b><p>Inspection sheets and photos through the final inspection, with the certificate of completion sent from the job.</p></div>
+      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-desk"/></svg><b>Office</b><p>The jobs, payroll, automations and reports in one place.</p></div>
+      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-truck"/></svg><b>Production</b><p>Crews, the schedule and supplier orders, with the weather on the board.</p></div>
+      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-home"/></svg><b>Homeowner page</b><p>Where their job stands, their documents, and a way to ask a question.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROMISE ===== -->
-<section class="sec bone on-bone">
+<section class="sec bone on-bone" id="company">
   <div class="shell promise">
     <div class="rv">
-      <p class="kicker">Why Cashwright</p>
-      <h2 class="h2">Built to <em>Be Kept</em></h2>
-      <p>A wright is a maker. Shipwright, millwright, wheelwright. It is the oldest occupational word in the language and it means the person who builds the thing well enough that it gets handed down. That is the whole standard here, and it is the reason we would rather lose a bid than shortcut a deck.</p>
+      <p class="kicker">The company</p>
+      <h2 class="h2">Cashwright <em>Construction LLC</em></h2>
+      <p>A wright is a maker. Cashwright makes software for construction companies, and builds each app alongside the team that uses it.</p>
     </div>
     <div class="pr-list rv">
-      <div class="pr-item">
-        <span class="n">01</span>
-        <div><b>You get the photos, not a sales pitch</b><p>Every inspection comes back with dated photos of what we actually found, including the parts that are still fine. If the roof has five good years left, we will tell you that.</p></div>
-      </div>
-      <div class="pr-item">
-        <span class="n">02</span>
-        <div><b>One written scope, one price</b><p>Line by line, with the material and the quantity spelled out. Change orders only happen when we open something up and find a surprise, and you approve them before we proceed.</p></div>
-      </div>
-      <div class="pr-item">
-        <span class="n">03</span>
-        <div><b>Our own crews on the roof</b><p>We do not sell your job to whoever is cheapest that week. The same foreman who walks the property is the one running the tear off.</p></div>
-      </div>
-      <div class="pr-item">
-        <span class="n">04</span>
-        <div><b>Workmanship warranty on top of the manufacturer's</b><p>The shingle company covers the shingle. We cover the install. Both in writing, both handed to you at close out with the permit and the final photos.</p></div>
-      </div>
+      <div class="pr-item"><span class="n">01</span><div><b>Built with the features all CRMs should carry</b></div></div>
+      <div class="pr-item"><span class="n">02</span><div><b>Complete company management. One app.</b></div></div>
+      <div class="pr-item"><span class="n">03</span><div><b>Features constantly added and updated, on demand or by request</b></div></div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROCESS ===== -->
-<section class="sec" id="process">
+<section class="sec" id="how">
   <div class="shell">
     <div class="rv" style="max-width:680px">
-      <p class="kicker">How it goes</p>
-      <h2 class="h2">Four steps, no mystery</h2>
-      <p class="lede">Most people have been burned by a contractor before. Here is exactly what happens from the first call to the last nail, so nothing about this is a surprise.</p>
+      <p class="kicker">How it works</p>
+      <h2 class="h2">From the first knock to the finished job</h2>
     </div>
     <div class="steps rv">
-      <div class="step">
-        <div class="dot">01</div>
-        <h3>Inspection</h3>
-        <p>We walk the roof and the envelope, get on the ladder, check the attic, and photograph everything. Takes about 45 minutes. Costs nothing.</p>
-      </div>
-      <div class="step">
-        <div class="dot">02</div>
-        <h3>Scope &amp; Estimate</h3>
-        <p>A written proposal within two business days: what needs doing, what it costs, what we recommend deferring. Insurance claim, we build the supplement too.</p>
-      </div>
-      <div class="step">
-        <div class="dot">03</div>
-        <h3>Build</h3>
-        <p>Permits pulled, materials delivered, property protected. Most residential roofs are a one day tear off and install. You get a daily update either way.</p>
-      </div>
-      <div class="step">
-        <div class="dot">04</div>
-        <h3>Close Out</h3>
-        <p>Magnet sweep of the whole property, final walkthrough with you, then the warranty packet, permit sign off, and the full photo record.</p>
-      </div>
+      <div class="step"><div class="dot">01</div><h3>At the door</h3><p>The canvasser books the inspection straight onto the rep&rsquo;s live calendar.</p></div>
+      <div class="step"><div class="dot">02</div><h3>On the roof</h3><p>The rep inspects, photographs and signs the job, from the phone.</p></div>
+      <div class="step"><div class="dot">03</div><h3>In the office</h3><p>Scope, supplements, documents and pay, all from the same record.</p></div>
+      <div class="step"><div class="dot">04</div><h3>On the job</h3><p>Crews build it, and the homeowner follows along on their own page.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROOF ===== -->
-<section class="sec" id="work" style="background:#0A0E11;border-block:1px solid var(--line)">
-  <div class="shell">
-    <div class="rv" style="max-width:680px">
-      <p class="kicker">What people say</p>
-      <h2 class="h2">The reason we still get referrals</h2>
-    </div>
-    <div class="quotes rv">
-      <article class="q">
-        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>They found rot on the north side that two other companies missed, showed me the photos, and did not use it to jack the price. Roof went on in a day and the yard was cleaner than when they got here.</blockquote>
-        <div class="by"><span class="av" aria-hidden="true">DM</span><div><b>D. Marsh</b><span>Full roof replacement</span></div></div>
-      </article>
-      <article class="q">
-        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>The hail claim was going to get denied. Their guy met my adjuster on the roof with his own report and the claim got approved the same week. I would not have gotten there alone.</blockquote>
-        <div class="by"><span class="av" aria-hidden="true">RT</span><div><b>R. Tolliver</b><span>Storm damage claim</span></div></div>
-      </article>
-      <article class="q">
-        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>We did the roof, then had them back for siding and gutters. Same foreman both times, which is not nothing. Straight answers every time I called.</blockquote>
-        <div class="by"><span class="av" aria-hidden="true">JK</span><div><b>J. Keene</b><span>Roof, siding, gutters</span></div></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== DIVISIONS ===== -->
-<section class="sec" id="divisions">
-  <div class="shell">
-    <div class="rv" style="max-width:700px">
-      <p class="kicker">The company</p>
-      <h2 class="h2">One hallmark, four divisions</h2>
-      <p class="lede">Cashwright is built the way a trade is built: master the base, then extend. The mark on your roof is the same mark that will be on the houses we develop.</p>
-    </div>
-    <div class="divs rv">
-      <article class="dv now">
-        <svg width="30" height="30" aria-hidden="true"><use href="#cw"/></svg>
-        <div><span class="p">Cash<span>wright</span></span><span class="s">Roofing</span></div>
-        <small>The base. Replacement, repair, and storm work across residential and small commercial.</small>
-        <span class="tag a">Now serving</span>
-      </article>
-      <article class="dv now">
-        <svg width="30" height="30" aria-hidden="true"><use href="#cw"/></svg>
-        <div><span class="p">Cash<span>wright</span></span><span class="s">Exteriors</span></div>
-        <small>Siding, gutters, windows, and solar. Same crews, whole envelope.</small>
-        <span class="tag a">Now serving</span>
-      </article>
-      <article class="dv">
-        <svg width="30" height="30" aria-hidden="true"><use href="#cw"/></svg>
-        <div><span class="p">Cash<span>wright</span></span><span class="s">Homes</span></div>
-        <small>Development and new construction. Where the wright claim pays off in full.</small>
-        <span class="tag b">In progress</span>
-      </article>
-      <article class="dv">
-        <svg width="30" height="30" aria-hidden="true"><use href="#cw"/></svg>
-        <div><span class="p">Cash<span>wright</span></span><span class="s">Properties</span></div>
-        <small>Holdings and long term ownership of what the company builds.</small>
-        <span class="tag b">In progress</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== AREA ===== -->
-<section class="sec" id="area" style="padding-top:0">
-  <div class="shell">
-    <div class="area rv">
-      <div>
-        <p class="kicker">Where we work</p>
-        <h2 class="h2" style="font-size:clamp(26px,3.6vw,38px)">Two markets,<br>one crew standard</h2>
-        <p class="lede" style="font-size:16.5px">Louisville and Nashville, plus the surrounding counties in Kentucky, Southern Indiana, and Middle Tennessee. If you are just outside the list, call anyway. We take work past the line when the job is right.</p>
-        <a class="btn btn-ghost" style="margin-top:26px" href="#quote"><svg width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg> Check my address</a>
-      </div>
-      <div class="markets">
-        <div class="market">
-          <span class="mk"><svg width="17" height="17" aria-hidden="true"><use href="#i-pin"/></svg> Louisville, KY <i></i></span>
-          <div class="chips">
-            <span>Louisville</span><span>St. Matthews</span><span>Jeffersontown</span><span>Middletown</span>
-            <span>Prospect</span><span>Anchorage</span><span>Fern Creek</span><span>Shelbyville</span>
-            <span>La Grange</span><span>Shepherdsville</span><span>Mount Washington</span>
-            <span>Jeffersonville, IN</span><span>New Albany, IN</span><span class="more">+ surrounding counties</span>
-          </div>
-        </div>
-        <div class="market">
-          <span class="mk"><svg width="17" height="17" aria-hidden="true"><use href="#i-pin"/></svg> Nashville, TN <i></i></span>
-          <div class="chips">
-            <span>Nashville</span><span>Franklin</span><span>Brentwood</span><span>Hendersonville</span>
-            <span>Mount Juliet</span><span>Murfreesboro</span><span>Smyrna</span><span>Gallatin</span>
-            <span>Spring Hill</span><span>Nolensville</span><span>Bellevue</span>
-            <span>Green Hills</span><span class="more">+ surrounding counties</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== QUOTE FORM ===== -->
-<section class="sec quote on-bone" id="quote">
-  <div class="shell qgrid">
-    <div class="rv">
-      <p class="kicker">Free inspection</p>
-      <h2 class="h2">Find out what your roof <em>actually needs</em></h2>
-      <ul class="qbullets">
-        <li><svg width="19" height="19" aria-hidden="true"><use href="#i-check"/></svg> A real person calls you back within one business day, usually much sooner.</li>
-        <li><svg width="19" height="19" aria-hidden="true"><use href="#i-check"/></svg> Roughly 45 minutes on site, including the attic and the gutters.</li>
-        <li><svg width="19" height="19" aria-hidden="true"><use href="#i-check"/></svg> Dated photo report emailed to you whether you hire us or not.</li>
-        <li><svg width="19" height="19" aria-hidden="true"><use href="#i-check"/></svg> No high pressure close, no today only pricing, ever.</li>
-      </ul>
-      <div class="qcall">
-        <span>Rather just talk to somebody</span>
-        <a href="tel:5550142200">(555) 014-2200</a>
-      </div>
-    </div>
-
-    <form id="leadform" novalidate>
-      <div class="fields">
-        <div class="row">
-          <div class="f"><label for="fn">First name <span class="req">*</span></label><input id="fn" name="first_name" type="text" autocomplete="given-name" required><span class="err">Please enter your first name.</span></div>
-          <div class="f"><label for="ln">Last name <span class="req">*</span></label><input id="ln" name="last_name" type="text" autocomplete="family-name" required><span class="err">Please enter your last name.</span></div>
-        </div>
-        <div class="row">
-          <div class="f"><label for="ph">Phone <span class="req">*</span></label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Please enter a phone number we can reach you at.</span></div>
-          <div class="f"><label for="em">Email <span class="req">*</span></label><input id="em" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email address.</span></div>
-        </div>
-        <div class="f"><label for="ad">Property address <span class="req">*</span></label><input id="ad" name="address" type="text" autocomplete="street-address" placeholder="Street, city, zip" required><span class="err">We need the address to schedule the inspection.</span></div>
-        <div class="row">
-          <div class="f">
-            <label for="sv">What do you need <span class="req">*</span></label>
-            <select id="sv" name="service" required>
-              <option value="">Select one</option>
-              <option>Roof replacement</option>
-              <option>Roof repair or leak</option>
-              <option>Storm or hail damage</option>
-              <option>Siding</option>
-              <option>Gutters</option>
-              <option>Windows</option>
-              <option>Commercial or multifamily</option>
-              <option>Not sure, need an inspection</option>
-            </select>
-            <span class="err">Pick the closest option.</span>
-          </div>
-          <div class="f">
-            <label for="ur">How soon</label>
-            <select id="ur" name="urgency">
-              <option>Emergency, active leak</option>
-              <option selected>Within 30 days</option>
-              <option>1 to 3 months</option>
-              <option>Just planning ahead</option>
-            </select>
-          </div>
-        </div>
-        <div class="f"><label for="ms">Anything else we should know</label><textarea id="ms" name="message" placeholder="Age of the roof, where you see the problem, whether a claim is already filed."></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn btn-brass btn-lg" type="submit">Request my free inspection <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <p class="formerr" id="formerr" role="alert"></p>
-        <p class="fineprint">We use this only to schedule your inspection. No lists, no resale, no robocalls.</p>
-      </div>
-      <div class="sent" role="status" aria-live="polite">
-        <svg width="46" height="46" aria-hidden="true"><use href="#i-check"/></svg>
-        <h3>Request received</h3>
-        <p>Someone from Cashwright will call you within one business day to set a time. If it is an active leak, call us directly at (555) 014-2200.</p>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section class="sec">
-  <div class="shell">
-    <div class="rv" style="max-width:680px">
-      <p class="kicker">Straight answers</p>
-      <h2 class="h2">Questions we get every week</h2>
-    </div>
-    <div class="faq rv">
-      <details>
-        <summary>Does the free inspection actually cost nothing?</summary>
-        <div class="ans">Nothing. No fee, no deposit, no obligation. We do it because a roof we have actually walked is a roof we can price honestly, and because roughly a third of the time we tell people they do not need us yet. You keep the photo report either way.</div>
-      </details>
-      <details>
-        <summary>Will my insurance cover a replacement?</summary>
-        <div class="ans">If the damage came from a covered event like hail or wind, often yes. What matters is documentation. We inspect, build the damage report, and meet your adjuster on the roof so both parties are looking at the same evidence. We handle the supplement paperwork when the initial scope comes back short.</div>
-      </details>
-      <details>
-        <summary>How long does a roof replacement take?</summary>
-        <div class="ans">Most residential asphalt roofs are a single day for tear off and install, with a second day only if we find decking that needs replacing or the weather turns. Metal, tile, and larger or steeper roofs run two to four days. You get a target date in the proposal, not a vague window.</div>
-      </details>
-      <details>
-        <summary>What warranty comes with the work?</summary>
-        <div class="ans">Two separate warranties. The manufacturer covers the material, typically 25 to 50 years depending on the system you choose. Cashwright covers the workmanship on top of that. Both are written, both are handed to you at close out along with the permit sign off and the full photo record.</div>
-      </details>
-      <details>
-        <summary>Do you offer financing?</summary>
-        <div class="ans">Yes, through third party lenders, with terms that are shown to you up front including the actual rate and total cost. We will also tell you plainly when paying cash or running the insurance claim is the better move for you.</div>
-      </details>
-      <details>
-        <summary>Are you licensed and insured?</summary>
-        <div class="ans">Yes. We carry both general liability and workers compensation, and we pull the permit on every job that requires one. We are happy to send current certificates and license details before you sign anything, so ask and we will email them over.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CTA BAND ===== -->
-<section class="band">
+<section class="band" id="contact">
   <div class="shell band-in">
     <div>
-      <p class="kicker">Built to Be Kept</p>
-      <h2>Get the inspection. Decide after.</h2>
+      <p class="kicker">Contact</p>
+      <h2>Talk to us about your team.</h2>
+      <a class="mail" href="mailto:hello@cashwrightconstruction.com">hello@cashwrightconstruction.com</a>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:14px">
-      <a class="btn btn-brass btn-lg" href="#quote">Book my free inspection</a>
-      <a class="btn btn-ghost btn-lg" href="tel:5550142200"><svg width="17" height="17" aria-hidden="true"><use href="#i-phone"/></svg> (555) 014-2200</a>
-    </div>
+    <a class="btn btn-brass btn-lg" href="mailto:hello@cashwrightconstruction.com"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg> Email us</a>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer>
   <div class="shell">
     <div class="fgrid">
       <div class="fbrand">
         <div style="display:flex;align-items:center;gap:12px">
           <svg width="40" height="40" aria-hidden="true" style="color:#F2EEE6"><use href="#cw"/></svg>
-          <div><div class="wm">Cash<span>wright</span></div><div class="tag">Construction</div></div>
+          <div><div class="wm">Cash<span>wright</span></div><div class="tag">Construction Software Development</div></div>
         </div>
-        <p>Roofing and exteriors done to a standard you can hand down. Licensed, insured, and locally owned.</p>
+        <p>Software for construction teams.</p>
       </div>
       <div class="fcol">
-        <b>Services</b>
-        <a href="#services">Roof replacement</a>
-        <a href="#services">Roof repair</a>
-        <a href="#services">Storm damage</a>
-        <a href="#services">Siding &amp; gutters</a>
-        <a href="#services">Windows</a>
-        <a href="#services">Commercial</a>
+        <b>Apps</b>
+        <a href="https://theroofguysapp.com">The Roof Guys App</a>
       </div>
       <div class="fcol">
         <b>Company</b>
-        <a href="#divisions">Divisions</a>
-        <a href="#process">Our process</a>
-        <a href="#work">Reviews</a>
-        <a href="#area">Service area</a>
-        <a href="#quote">Free inspection</a>
+        <a href="#how">How it works</a>
+        <a href="#company">The company</a>
+        <a href="mailto:hello@cashwrightconstruction.com">hello@cashwrightconstruction.com</a>
       </div>
       <div class="fcol">
-        <b>Contact</b>
-        <a href="tel:5550142200">(555) 014-2200</a>
-        <a href="mailto:hello@cashwrightconstruction.com">hello@cashwrightconstruction.com</a>
-        <p>Louisville, KY &nbsp;&middot;&nbsp; Nashville, TN</p>
-        <p>Mon to Sat, 7a to 7p</p>
-        <p>Emergency service available</p>
+        <b>Legal</b>
+        <a href="https://theroofguysapp.com/privacy">Privacy Policy</a>
+        <a href="https://theroofguysapp.com/terms">Terms of Service</a>
       </div>
     </div>
     <div class="fbot">
-      <span>&copy; <span id="yr">2026</span> Cashwright Construction. All rights reserved.</span>
-      <span class="lic">Licensed &amp; Insured &nbsp;&middot;&nbsp; Louisville, KY &nbsp;&middot;&nbsp; Nashville, TN &nbsp;&middot;&nbsp; Built to Be Kept</span>
+      <span>&copy; <span id="yr">2026</span> Cashwright Construction LLC. All rights reserved.</span>
+      <span>Software for construction teams</span>
     </div>
   </div>
 </footer>
 
-<!-- ===== STICKY MOBILE CTA ===== -->
-<div class="mob">
-  <a class="btn btn-ghost" href="tel:5550142200"><svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg> Call</a>
-  <a class="btn btn-brass" href="#quote">Free Inspection</a>
-</div>
-
-<!-- ===== SCHEMA ===== -->
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
-  "@type":"RoofingContractor",
-  "name":"Cashwright Construction",
+  "@type":"Organization",
+  "name":"Cashwright Construction LLC",
   "url":"https://cashwrightconstruction.com/",
-  "telephone":"+1-555-014-2200",
   "email":"hello@cashwrightconstruction.com",
-  "slogan":"Built to Be Kept",
-  "description":"Cashwright Construction provides roof replacement, roof repair, storm damage restoration, siding, gutters, and window installation in Louisville, Kentucky and Nashville, Tennessee.",
-  "priceRange":"$$",
-  "foundingDate":"2016",
-  "areaServed":[
-    {"@type":"City","name":"Louisville","address":{"@type":"PostalAddress","addressLocality":"Louisville","addressRegion":"KY","addressCountry":"US"}},
-    {"@type":"City","name":"Nashville","address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"}},
-    {"@type":"City","name":"Franklin","address":{"@type":"PostalAddress","addressLocality":"Franklin","addressRegion":"TN","addressCountry":"US"}},
-    {"@type":"City","name":"Brentwood","address":{"@type":"PostalAddress","addressLocality":"Brentwood","addressRegion":"TN","addressCountry":"US"}},
-    {"@type":"City","name":"Murfreesboro","address":{"@type":"PostalAddress","addressLocality":"Murfreesboro","addressRegion":"TN","addressCountry":"US"}},
-    {"@type":"City","name":"St. Matthews","address":{"@type":"PostalAddress","addressLocality":"St. Matthews","addressRegion":"KY","addressCountry":"US"}},
-    {"@type":"City","name":"Jeffersontown","address":{"@type":"PostalAddress","addressLocality":"Jeffersontown","addressRegion":"KY","addressCountry":"US"}},
-    {"@type":"City","name":"Shelbyville","address":{"@type":"PostalAddress","addressLocality":"Shelbyville","addressRegion":"KY","addressCountry":"US"}},
-    {"@type":"City","name":"Jeffersonville","address":{"@type":"PostalAddress","addressLocality":"Jeffersonville","addressRegion":"IN","addressCountry":"US"}},
-    {"@type":"City","name":"New Albany","address":{"@type":"PostalAddress","addressLocality":"New Albany","addressRegion":"IN","addressCountry":"US"}}
-  ],
-  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"19:00"}],
-  "hasOfferCatalog":{
-    "@type":"OfferCatalog","name":"Roofing and Exterior Services",
-    "itemListElement":[
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Roof Replacement"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Roof Repair"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Storm and Hail Damage Restoration"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Siding Installation"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Seamless Gutters"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Replacement Windows"}}
-    ]
-  }
+  "description":"Cashwright Construction LLC builds software for construction teams, starting with The Roof Guys App."
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org","@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"Does the free inspection actually cost nothing?","acceptedAnswer":{"@type":"Answer","text":"Nothing. No fee, no deposit, no obligation. You keep the dated photo report whether or not you hire us."}},
-    {"@type":"Question","name":"Will my insurance cover a replacement?","acceptedAnswer":{"@type":"Answer","text":"If the damage came from a covered event such as hail or wind, often yes. We build the damage report and meet your adjuster on the roof, and we handle supplement paperwork when the initial scope comes back short."}},
-    {"@type":"Question","name":"How long does a roof replacement take?","acceptedAnswer":{"@type":"Answer","text":"Most residential asphalt roofs are a single day for tear off and install. Metal, tile, and larger or steeper roofs run two to four days."}},
-    {"@type":"Question","name":"What warranty comes with the work?","acceptedAnswer":{"@type":"Answer","text":"A manufacturer warranty on the material, typically 25 to 50 years, plus a Cashwright workmanship warranty on the install. Both are written and delivered at close out."}},
-    {"@type":"Question","name":"Do you offer financing?","acceptedAnswer":{"@type":"Answer","text":"Yes, through third party lenders, with the rate and total cost shown up front."}},
-    {"@type":"Question","name":"Are you licensed and insured?","acceptedAnswer":{"@type":"Answer","text":"Yes. We carry general liability and workers compensation, and we pull the permit on every job that requires one. Certificates and license details are available on request."}}
-  ]
-}
-</script>
-
 <script>
 (function(){
   "use strict";
-
   document.getElementById('yr').textContent = new Date().getFullYear();
-
-  /* sticky header border */
   var hdr = document.querySelector('header');
   var onScroll = function(){ hdr.classList.toggle('stuck', window.scrollY > 12); };
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
-
-  /* mobile nav */
   var burger = document.getElementById('burger'), nav = document.getElementById('nav');
   burger.addEventListener('click', function(){
     var open = nav.classList.toggle('open');
@@ -938,8 +381,6 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
   nav.addEventListener('click', function(e){
     if(e.target.tagName === 'A'){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
   });
-
-  /* scroll reveal */
   var rv = document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
@@ -949,78 +390,7 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
   } else {
     rv.forEach(function(el){ el.classList.add('in'); });
   }
-
-  /* form */
-  var form = document.getElementById('leadform');
-  var emailRe = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
-
-  function field(el){ return el.closest('.f'); }
-  function validate(el){
-    var v = (el.value || '').trim(), ok = true;
-    if(el.hasAttribute('required') && !v) ok = false;
-    if(ok && el.type === 'email' && v && !emailRe.test(v)) ok = false;
-    if(ok && el.type === 'tel' && v && v.replace(/\D/g,'').length < 10) ok = false;
-    field(el).classList.toggle('bad', !ok);
-    return ok;
-  }
-
-  form.querySelectorAll('input,select,textarea').forEach(function(el){
-    el.addEventListener('blur', function(){ if(el.value.trim() || el.hasAttribute('required')) validate(el); });
-    el.addEventListener('input', function(){ if(field(el).classList.contains('bad')) validate(el); });
-  });
-
-  /* light phone formatting for US numbers */
-  var phone = document.getElementById('ph');
-  phone.addEventListener('input', function(){
-    var d = phone.value.replace(/\D/g,'').slice(0,10);
-    if(d.length > 6) phone.value = '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
-    else if(d.length > 3) phone.value = '(' + d.slice(0,3) + ') ' + d.slice(3);
-    else if(d.length) phone.value = d;
-  });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-
-    /* honeypot: silently accept and drop */
-    if(document.getElementById('company').value){ form.classList.add('done'); return; }
-
-    var fields = form.querySelectorAll('[required]'), valid = true, firstBad = null;
-    fields.forEach(function(el){ if(!validate(el)){ valid = false; if(!firstBad) firstBad = el; } });
-    if(!valid){ firstBad.focus(); firstBad.scrollIntoView({block:'center', behavior:'smooth'}); return; }
-
-    var btn = form.querySelector('button[type=submit]');
-    var label = btn.innerHTML;
-    btn.disabled = true; btn.textContent = 'Sending...';
-
-    var payload = {};
-    new FormData(form).forEach(function(v, k){ payload[k] = v; });
-
-    var fail = function(msg){
-      btn.disabled = false; btn.innerHTML = label;
-      var box = document.getElementById('formerr');
-      box.textContent = msg;
-      box.style.display = 'block';
-    };
-
-    fetch('/api/inspection', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(payload)
-    })
-    .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
-    .then(function(res){
-      if (!res.ok || !res.d.ok) {
-        return fail((res.d && res.d.error) || 'Something went wrong. Please call us at (555) 014-2200.');
-      }
-      form.classList.add('done');
-      form.scrollIntoView({block:'center', behavior:'smooth'});
-    })
-    .catch(function(){
-      fail('Could not reach the server. Please call us at (555) 014-2200.');
-    });
-  });
 })();
 </script>
-
 </body>
 </html>
