@@ -3,152 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashwright Construction | Software for construction teams</title>
+<title>Cashwright Construction | Roofing, Siding and Gutters</title>
 
 <!--
   CASHWRIGHT CONSTRUCTION LLC - cashwrightconstruction.com
   Single-file site. Nothing external except Google Fonts.
-  The company makes software for construction teams. No service areas, no phone:
-  the contact is hello@cashwrightconstruction.com, routed by Cloudflare Email Routing.
+  A construction company: residential roofing, commercial roofing, siding and gutters.
+  Contact: hello@cashwrightconstruction.com (Cloudflare Email Routing), and the estimate form, which posts to /api/inspection.
+  Brand: Logo F3 (flat peak with longhorn ends). Classic Red #C8102E, Charcoal #1C1E22, White, Warm Gray #ECEAE5.
+  Archivo: Black (900) for the name and headlines, ExtraBold (800) wide-spaced for labels, Medium (500) for body.
 -->
 
-<meta name="description" content="Cashwright Construction LLC builds software for construction teams, starting with The Roof Guys App: canvassing, inspections, jobs, documents, production and pay in one app.">
-<meta name="theme-color" content="#12171C">
+<meta name="description" content="Cashwright Construction: residential roofing, commercial roofing, siding and gutters. Request a free estimate.">
+<meta name="theme-color" content="#1C1E22">
 <link rel="canonical" href="https://cashwrightconstruction.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cashwrightconstruction.com/">
 <meta property="og:site_name" content="Cashwright Construction">
-<meta property="og:title" content="Cashwright Construction | Software for construction teams">
-<meta property="og:description" content="Field and office software for the trades, built alongside the teams that use it.">
+<meta property="og:title" content="Cashwright Construction | Roofing, Siding and Gutters">
+<meta property="og:description" content="Residential and commercial roofing, siding and gutters.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312171C'/%3E%3Cpath d='M32 6 L55 18 V45 L32 57 L9 45 V18 Z' stroke='%23F2EEE6' stroke-width='3.4' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 23 L15 32 L24 41 M40 23 L49 32 L40 41' stroke='%23F2EEE6' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M35.5 18 L28.5 46' stroke='%23B8873B' stroke-width='4.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1E22'/%3E%3Cg transform='translate(32 34) scale(.19) translate(-270 -184)'%3E%3Cpath d='M -27.998552 61.998673 C -23.999452 72.000987 -17.334287 77.999636 -7.998489 79.999186 C 1.332743 81.998736 10.002024 81.332219 18.000223 77.999636 L 100.000024 41.99861 L 181.999826 77.999636 C 189.998025 81.332219 198.667306 81.998736 207.998538 79.999186 C 217.334335 77.999636 223.999501 72.000987 227.998601 61.998673' transform='matrix(0.855661,0,0,0.855661,184.433842,90.973568)' fill='none' stroke='%23C8102E' stroke-width='18'/%3E%3Cpath d='M213.53 169.70H326.47V186.81H230.64V238.15H326.47V255.26H213.53Z' fill='%23fff'/%3E%3Cpath d='M244.33 197.07H304.23V207.34H254.60V217.61H304.23V227.88H244.33Z' fill='%23C8102E'/%3E%3C/g%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --ink:#07090A; --slate:#12171C; --slate-2:#1A2229; --petrol:#1B2A33;
-  --brass:#B8873B; --brass-deep:#7A5D22; --brass-lt:#D0A24E;
-  --bone:#F2EEE6; --fog:#8A949D; --fog-2:#828C95; --line:#1F282F; --line-bone:#D6CFC0;
-  --display:'Archivo',system-ui,-apple-system,sans-serif;
-  --body:'Outfit',system-ui,-apple-system,sans-serif;
-  --shell:1180px; --pad:clamp(20px,5vw,40px); --r:16px;
+  --mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='150 112 240 145'%3E%3Cpath d='M -27.998552 61.998673 C -23.999452 72.000987 -17.334287 77.999636 -7.998489 79.999186 C 1.332743 81.998736 10.002024 81.332219 18.000223 77.999636 L 100.000024 41.99861 L 181.999826 77.999636 C 189.998025 81.332219 198.667306 81.998736 207.998538 79.999186 C 217.334335 77.999636 223.999501 72.000987 227.998601 61.998673' transform='matrix(0.855661,0,0,0.855661,184.433842,90.973568)' fill='none' stroke='%23000' stroke-width='18'/%3E%3Cpath d='M213.53 169.70H326.47V186.81H230.64V238.15H326.47V255.26H213.53Z'/%3E%3Cpath d='M244.33 197.07H304.23V207.34H254.60V217.61H304.23V227.88H244.33Z'/%3E%3C/svg%3E");
+  /* Cashwright Construction brand sheet, Logo F3: Classic Red, Charcoal, White, Warm Gray. Archivo throughout. */
+  --red:#C8102E; --red-dk:#A30D25; --red-wash:rgba(200,16,46,.10);
+  --char:#1C1E22; --char-2:#24272C; --char-3:#2E3137; --char-deep:#141518;
+  --white:#FFFFFF; --warm:#ECEAE5; --warm-2:#E2DFD8;
+  --mute-d:#A6A9AF; --mute-d2:#8C9096; --mute-l:#55585E;
+  --line-d:rgba(255,255,255,.10); --line-l:#D9D5CD;
+  --font:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shell:1180px; --pad:clamp(20px,5vw,40px); --r:14px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--char);color:var(--white);font-family:var(--font);font-weight:500;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.028em;line-height:1.04;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--font);font-weight:900;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
-:focus-visible{outline:2.5px solid var(--brass-lt);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:4px}
 .shell{max-width:var(--shell);margin:0 auto;padding-inline:var(--pad)}
 .sec{padding-block:clamp(64px,9vw,116px)}
-.kicker{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.kicker::before{content:"";width:26px;height:1.5px;background:var(--brass);flex:none}
-.h2{font-size:clamp(30px,5.2vw,50px)}
-.lede{color:var(--fog);font-size:clamp(16px,2vw,19px);max-width:60ch;margin-top:18px}
-.on-bone .kicker{color:var(--brass-deep)} .on-bone .kicker::before{background:var(--brass-deep)}
+/* Labels: Archivo ExtraBold, wide spacing, as CONSTRUCTION is set in the logo. */
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--white);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:3px;background:var(--red);flex:none}
+.on-light .kicker{color:var(--red)}
+.h2{font-size:clamp(30px,5.2vw,52px)}
+.lede{color:var(--mute-d);font-size:clamp(16px,2vw,19px);max-width:60ch;margin-top:18px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.02em;padding:15px 26px;border-radius:9px;transition:transform .16s ease,background .16s ease,border-color .16s ease;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:15px 26px;border-radius:8px;transition:transform .16s ease,background .16s ease,border-color .16s ease,color .16s ease;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn-brass{background:var(--brass);color:#1A1204;box-shadow:0 8px 22px -12px rgba(184,135,59,.9)}
-.btn-brass:hover{background:var(--brass-lt)}
-.btn-ghost{border:1.5px solid rgba(242,238,230,.28);color:var(--bone)}
-.btn-ghost:hover{border-color:var(--bone);background:rgba(242,238,230,.07)}
-.btn-lg{padding:18px 34px;font-size:16px}
+.btn-red{background:var(--red);color:var(--white);box-shadow:0 10px 24px -14px rgba(200,16,46,.95)}
+.btn-red:hover{background:var(--red-dk)}
+.btn-ghost{border:2px solid rgba(255,255,255,.32);color:var(--white)}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.06)}
+.btn-char{background:var(--char);color:var(--white)}
+.btn-char:hover{background:var(--char-3)}
+.btn-white{background:var(--white);color:var(--char)}
+.btn-white:hover{background:var(--warm)}
+.btn-lg{padding:18px 32px;font-size:14.5px}
 .btn svg{flex:none}
 
-header{position:sticky;top:0;z-index:60;background:rgba(7,9,10,.72);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
-header.stuck{border-bottom-color:var(--line);background:rgba(7,9,10,.94)}
-.bar{display:flex;align-items:center;gap:26px;height:76px}
-.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
-.brand .wm{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.035em;text-transform:uppercase;line-height:1}
-.brand .wm span{font-weight:400}
-.brand .wm small{display:block;font-size:6.5px;letter-spacing:.2em;font-weight:500;color:var(--fog-2);margin-top:4px}
-nav{display:flex;gap:28px;align-items:center}
-nav a{font-size:14.5px;font-weight:400;color:#B4BDC4;transition:color .16s;position:relative}
-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1.5px;background:var(--brass);transition:right .22s ease}
-nav a:hover{color:var(--bone)} nav a:hover::after{right:0}
-.burger{display:none;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px}
-.burger i{display:block;width:18px;height:1.6px;background:var(--bone);position:relative;transition:.2s}
-.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:1.6px;background:var(--bone);transition:.2s}
+header{position:sticky;top:0;z-index:60;background:rgba(28,30,34,.86);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
+header.stuck{border-bottom-color:var(--line-d);background:rgba(28,30,34,.97)}
+.bar{display:flex;align-items:center;gap:26px;height:78px}
+/* The horizontal lockup: the F3 mark, CASHWRIGHT in Archivo Black, CONSTRUCTION in red, spaced wide. */
+.brand{display:flex;align-items:center;gap:13px;margin-right:auto}
+.brand svg{width:56px;height:34px;flex:none}
+.wm{line-height:1}
+.wm b{display:block;font-weight:900;font-size:21px;letter-spacing:.01em}
+.wm small{display:block;font-size:8.6px;font-weight:800;letter-spacing:.34em;color:var(--red);margin-top:5px}
+nav{display:flex;gap:30px;align-items:center}
+nav a{font-size:14.5px;font-weight:600;color:#C9CBCF;transition:color .16s;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:3px;background:var(--red);transition:right .22s ease}
+nav a:hover{color:var(--white)} nav a:hover::after{right:0}
+.burger{display:none;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line-d);border-radius:8px}
+.burger i{display:block;width:18px;height:2px;background:var(--white);position:relative;transition:.2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--white);transition:.2s}
 .burger i::before{top:-6px}.burger i::after{top:6px}
 .burger[aria-expanded="true"] i{background:transparent}
 .burger[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}
 .burger[aria-expanded="true"] i::after{top:0;transform:rotate(-45deg)}
 
-.hero{position:relative;overflow:hidden;background:var(--slate);isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 90% at 78% 8%,rgba(184,135,59,.20),transparent 58%),radial-gradient(110% 100% at 8% 100%,rgba(27,42,51,.95),transparent 62%),linear-gradient(180deg,#141A20 0%,#0D1216 100%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.055;background-image:linear-gradient(rgba(242,238,230,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(242,238,230,.9) 1px,transparent 1px);background-size:74px 74px;-webkit-mask-image:radial-gradient(90% 70% at 50% 20%,#000 25%,transparent 78%);mask-image:radial-gradient(90% 70% at 50% 20%,#000 25%,transparent 78%)}
-.hero-in{padding-block:clamp(66px,10vw,124px) clamp(56px,8vw,92px);position:relative}
-.hero-mark{position:absolute;right:-6%;top:-4%;width:min(46vw,520px);opacity:.055;color:var(--bone);pointer-events:none}
-.hero h1{font-size:clamp(40px,7.2vw,78px);font-weight:900;letter-spacing:-.042em;max-width:17ch}
-.hero h1 em{font-style:normal;font-weight:300;color:var(--brass-lt)}
-.hero-sub{color:#A9B3BB;font-size:clamp(17px,2.1vw,20.5px);max-width:56ch;margin-top:24px;line-height:1.62}
+.hero{position:relative;overflow:hidden;background:var(--char);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 84% 30%,rgba(200,16,46,.20),transparent 62%),linear-gradient(180deg,#202227 0%,#18191D 100%)}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(66px,10vw,120px) clamp(56px,8vw,92px)}
+.hero h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.03em;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-sub{color:var(--mute-d);font-size:clamp(17px,2.1vw,20px);max-width:54ch;margin-top:24px;line-height:1.6}
 .hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-.trust{border-top:1px solid rgba(242,238,230,.1);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(242,238,230,.1)}
-.trust div{background:#0F1418;padding:24px var(--pad);display:flex;flex-direction:column;gap:5px}
-.trust b{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.03em}
-.trust span{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog-2)}
+/* The mark, big: the truck door's lockup, on the charcoal it was drawn for. */
+.hero-mark{justify-self:center;width:100%;max-width:400px;aspect-ratio:240/145;color:var(--white);filter:drop-shadow(0 26px 40px rgba(0,0,0,.45))}
+.hero-mark svg{width:100%;height:100%;display:block}
+.trust{border-top:1px solid var(--line-d);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d)}
+.trust div{background:var(--char-deep);padding:24px var(--pad);display:flex;flex-direction:column;gap:6px}
+.trust b{font-weight:900;font-size:clamp(19px,2.4vw,26px);letter-spacing:-.01em}
+.trust span{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-d2)}
 
-.strip{background:var(--brass);color:#1A1204;overflow:hidden;padding:13px 0}
+.strip{background:var(--red);color:var(--white);overflow:hidden;padding:14px 0}
 .strip-tr{display:flex;width:max-content;animation:slide 34s linear infinite}
-.strip-tr span{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
-.strip-tr span::after{content:"";width:5px;height:5px;background:#1A1204;transform:rotate(45deg);opacity:.5}
+.strip-tr span{font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
+.strip-tr span::after{content:"";width:6px;height:6px;background:var(--white);transform:rotate(45deg);opacity:.75}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.strip-tr{animation:none}}
 
-.app-head{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;margin-bottom:44px}
-.app-card{background:linear-gradient(165deg,#141A20,#0C1115);border:1px solid var(--line);border-radius:var(--r);padding:36px 32px 32px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.app-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--brass),transparent)}
-.app-card .n{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:.2em;color:var(--brass);margin-bottom:16px;display:block}
-.app-card h3{font-size:clamp(25px,3.2vw,33px)}
-.app-card h3 span{font-weight:300;color:var(--fog)}
-.app-card p{color:var(--fog);font-size:16px;margin-top:12px;max-width:58ch}
+/* Warm gray: the brand's background, under white cards. */
+.warm{background:var(--warm);color:var(--char)}
+.app-head{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;margin-bottom:40px}
+.app-card{background:var(--white);border:1px solid var(--line-l);border-radius:var(--r);padding:36px 32px 32px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;box-shadow:0 18px 40px -30px rgba(28,30,34,.5)}
+.app-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--red)}
+.app-card .n{font-weight:800;font-size:11.5px;letter-spacing:.28em;color:var(--red);margin-bottom:14px;display:block;text-transform:uppercase}
+.app-card h3{font-size:clamp(25px,3.2vw,34px)}
+.app-card h3 span{color:var(--red)}
+.app-card p{color:var(--mute-l);font-size:16px;margin-top:12px;max-width:58ch}
 .app-card .links{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.mod{background:#0D1216;border:1px solid var(--line);border-radius:13px;padding:24px 22px}
-.mod svg{color:var(--fog);margin-bottom:14px}
-.mod b{display:block;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:-.01em;margin-bottom:6px}
-.mod p{font-size:14px;color:var(--fog-2);line-height:1.55}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.mod{background:var(--white);border:1px solid var(--line-l);border-radius:12px;padding:24px 22px}
+.mod svg{color:var(--red);margin-bottom:14px}
+.mod b{display:block;font-weight:900;font-size:16px;margin-bottom:6px}
+.mod p{font-size:14.5px;color:var(--mute-l);line-height:1.55}
 
-.bone{background:var(--bone);color:var(--slate)}
+.white{background:var(--white);color:var(--char)}
 .promise{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,6vw,80px);align-items:center}
-.promise h2 em{font-style:normal;font-weight:300;color:var(--brass-deep)}
-.promise p{color:#5F5A50;margin-top:20px;font-size:17.5px}
-.pr-list{display:grid;gap:2px;background:var(--line-bone);border:1px solid var(--line-bone);border-radius:var(--r);overflow:hidden}
-.pr-item{background:var(--bone);padding:26px 28px;display:flex;gap:20px;align-items:flex-start}
-.pr-item .n{font-family:var(--display);font-weight:900;font-size:13px;color:var(--brass-deep);letter-spacing:.1em;flex:none;padding-top:3px;width:26px}
-.pr-item b{display:block;font-family:var(--display);font-weight:700;font-size:17.5px;letter-spacing:-.015em;margin-bottom:5px}
-.pr-item p{margin:0;font-size:15px;color:#6B6559;line-height:1.55}
+.promise h2 em{font-style:normal;color:var(--red)}
+.promise p{color:var(--mute-l);margin-top:20px;font-size:17.5px}
+.pr-list{display:grid;gap:12px}
+.pr-item{background:var(--warm);border-left:5px solid var(--red);border-radius:10px;padding:24px 26px;display:flex;gap:20px;align-items:flex-start}
+.pr-item .n{font-weight:900;font-size:14px;color:var(--red);letter-spacing:.08em;flex:none;padding-top:2px;width:26px}
+.pr-item b{display:block;font-weight:800;font-size:17.5px;letter-spacing:-.01em}
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;position:relative}
-.steps::before{content:"";position:absolute;top:27px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}
+.steps::before{content:"";position:absolute;top:27px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--char-3) 12%,var(--char-3) 88%,transparent)}
 .step{padding-right:28px;position:relative}
-.step .dot{width:54px;height:54px;border-radius:50%;background:var(--ink);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:16px;color:var(--brass);position:relative;z-index:1;margin-bottom:22px}
-.step:first-child .dot{background:var(--brass);color:#1A1204;border-color:var(--brass)}
-.step h3{font-size:19.5px;margin-bottom:9px}
-.step p{font-size:14.5px;color:var(--fog);line-height:1.6}
+.step .dot{width:56px;height:56px;border-radius:50%;background:var(--char);border:2px solid var(--char-3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:var(--white);position:relative;z-index:1;margin-bottom:22px}
+.step:first-child .dot{background:var(--red);border-color:var(--red)}
+.step h3{font-size:20px;margin-bottom:9px}
+.step p{font-size:15px;color:var(--mute-d);line-height:1.58}
 
-.band{background:var(--slate);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.band::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 140% at 85% 50%,rgba(184,135,59,.16),transparent 60%)}
-.band-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:30px;justify-content:space-between;padding-block:clamp(44px,6vw,68px)}
-.band h2{font-size:clamp(26px,4vw,40px);max-width:20ch}
-.band .mail{display:block;font-family:var(--display);font-weight:700;font-size:clamp(17px,2.4vw,22px);letter-spacing:-.01em;color:var(--brass-lt);margin-top:12px;word-break:break-all}
+/* Contact: the yard sign's red band. */
+.band{background:var(--red);position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-60px;top:50%;width:420px;aspect-ratio:240/145;transform:translateY(-50%);opacity:.12;background:currentColor;-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat}
+.band-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:30px;justify-content:space-between;padding-block:clamp(48px,6vw,72px)}
+.band .kicker{color:var(--white)} .band .kicker::before{background:var(--white)}
+.band h2{font-size:clamp(28px,4.2vw,44px);max-width:20ch}
+.band .mail{display:block;font-weight:800;font-size:clamp(17px,2.4vw,22px);color:var(--white);margin-top:12px;word-break:break-all;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45)}
 
-footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.4fr .8fr;gap:40px}
-.fbrand .wm{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.035em;text-transform:uppercase;line-height:1}
-.fbrand .wm span{font-weight:400}
-.fbrand .tag{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fog-2);margin-top:10px}
-.fbrand p{color:var(--fog-2);font-size:14.5px;margin-top:20px;max-width:36ch}
-.fcol b{display:block;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fog-2);margin-bottom:18px}
-.fcol a,.fcol p{display:block;font-size:14.5px;color:#A7B0B7;margin-bottom:11px;transition:color .16s;overflow-wrap:anywhere}
-.fcol a:hover{color:var(--brass-lt)}
-.fbot{border-top:1px solid var(--line);margin-top:52px;padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:13px;color:var(--fog-2)}
+footer{background:var(--char-deep);padding-block:clamp(52px,7vw,78px) 34px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.3fr .8fr;gap:40px}
+.fbrand .brand svg{width:66px;height:40px}
+.fbrand .wm b{font-size:24px}
+.fbrand p{color:var(--mute-d2);font-size:14.5px;margin-top:20px;max-width:36ch}
+.fcol b{display:block;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.fcol a,.fcol p{display:block;font-size:14.5px;color:#B9BCC1;margin-bottom:11px;transition:color .16s;overflow-wrap:anywhere}
+.fcol a:hover{color:var(--white)}
+.fbot{border-top:1px solid var(--line-d);margin-top:52px;padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:13px;color:var(--mute-d2)}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
 .rv.in{opacity:1;transform:none}
@@ -165,9 +180,11 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
 @media(max-width:860px){
   nav{display:none}
   .burger{display:flex}
-  nav.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0B0F12;border-bottom:1px solid var(--line);padding:8px var(--pad) 20px}
-  nav.open a{padding:15px 0;border-bottom:1px solid var(--slate-2);font-size:16px}
+  nav.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--char);border-bottom:1px solid var(--line-d);padding:8px var(--pad) 20px}
+  nav.open a{padding:15px 0;border-bottom:1px solid var(--char-3);font-size:16px}
   nav.open a::after{display:none}
+  .hero-in{grid-template-columns:1fr}
+  .hero-mark{order:-1;justify-self:start;max-width:190px}
   .trust{grid-template-columns:1fr 1fr}
   .app-card{grid-template-columns:1fr}
   .band-in{flex-direction:column;align-items:flex-start}
@@ -175,28 +192,89 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
 @media(max-width:640px){
   .hdr-btn{display:none}
   .bar{gap:12px}
-  .brand svg{width:30px;height:30px}
-  .brand .wm{font-size:17px}
+  .brand svg{width:48px;height:29px}
+  .wm b{font-size:18px}
+  .wm small{font-size:7.6px}
 }
 @media(max-width:560px){
   body{font-size:16px}
-  .bar{height:66px}
-  nav.open{top:66px}
+  .bar{height:68px}
+  nav.open{top:68px}
   .mods{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:30px}
   .hero-btns .btn{width:100%}
-  .btn-lg{padding:16px 20px;font-size:15px}
+  .btn-lg{padding:16px 20px}
   .fgrid{grid-template-columns:1fr}
 }
+
+/* Round 4760: the construction company. */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.svc-card{background:var(--white);border:1px solid var(--line-l);border-radius:var(--r);padding:28px 24px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.svc-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--red)}
+.svc-card svg{color:var(--red)}
+.svc-card h3{font-size:21px}
+.svc-card p{color:var(--mute-l);font-size:15px;line-height:1.55}
+.svc-card ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.svc-card li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--char)}
+.svc-card li svg{flex:none;margin-top:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side{border-radius:var(--r);padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:14px}
+.side.res{background:var(--warm)}
+.side.com{background:var(--char);color:var(--white)}
+.side .tag2{font-size:11.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.side.com .tag2{color:#FF6B7E}
+.side h3{font-size:clamp(24px,3vw,32px)}
+.side p{font-size:16px;color:var(--mute-l)}
+.side.com p{color:var(--mute-d)}
+.side ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:9px}
+.side li{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px}
+.side li svg{flex:none;color:var(--red);margin-top:3px}
+.phone{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:var(--white);white-space:nowrap}
+.phone svg{color:var(--red)}
+.band .phone-big{display:block;font-weight:900;font-size:clamp(30px,5vw,46px);color:var(--white);margin-top:10px;letter-spacing:.01em}
+.band-btns{display:flex;flex-wrap:wrap;gap:12px}
+.band-in{align-items:flex-start}
+.band-copy{flex:1 1 300px;min-width:0}
+.band-sub{color:rgba(255,255,255,.88);font-size:17px;line-height:1.55;margin-top:14px;max-width:44ch}
+.lead{flex:1 1 440px;min-width:0;max-width:620px;background:var(--white);color:var(--char);border-radius:var(--r);padding:clamp(20px,3vw,30px);box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.lead .fields{display:grid;gap:14px}
+.lead .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead .f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lead label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--char-3)}
+.lead input,.lead select,.lead textarea{font:inherit;font-size:16px;color:var(--char);background:var(--warm);border:1.5px solid var(--warm-2);border-radius:8px;padding:12px 14px;width:100%;min-width:0}
+.lead textarea{min-height:96px;resize:vertical}
+.lead input:focus,.lead select:focus,.lead textarea:focus{outline:none;border-color:var(--red);background:var(--white)}
+.lead .err{display:none;font-size:13px;font-weight:700;color:var(--red-dk)}
+.lead .f.bad .err{display:block}
+.lead .f.bad input,.lead .f.bad select{border-color:var(--red)}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead button{width:100%;margin-top:4px}
+.lead button[disabled]{opacity:.6;cursor:default}
+.lead .formerr{font-size:14px;font-weight:700;color:var(--red-dk)}
+.lead .formerr:empty{display:none}
+.lead .sent{display:none}
+.lead .sent h3{font-size:24px;font-weight:900}
+.lead .sent p{margin-top:8px;font-size:16px;line-height:1.55;color:var(--char-3)}
+.lead.done .fields{display:none}
+.lead.done .sent{display:block}
+@media (max-width:560px){.lead .row{grid-template-columns:1fr}}
+@media (max-width:860px){.band-copy,.lead{flex:none;width:100%;max-width:none}}
+
+nav a{white-space:nowrap}
+@media(max-width:1240px){.hdr-phone{display:none}}
+@media(max-width:1020px){.svc{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}.hdr-phone{display:none}}
+@media(max-width:860px){.hdr-phone{display:none}}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="cw" viewBox="0 0 64 64">
-    <path d="M32 3 L58 17 V47 L32 61 L6 47 V17 Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
-    <path d="M23 22 L13 32 L23 42 M41 22 L51 32 L41 42" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M36 17 L28 47" stroke="var(--ac,#B8873B)" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+  <clipPath id="cw-clip"><rect x="150.03" y="113.22" width="239.94" height="134.78"/></clipPath>
+  <symbol id="cw" viewBox="150 112 240 145">
+    <g clip-path="url(#cw-clip)"><path d="M -27.998552 61.998673 C -23.999452 72.000987 -17.334287 77.999636 -7.998489 79.999186 C 1.332743 81.998736 10.002024 81.332219 18.000223 77.999636 L 100.000024 41.99861 L 181.999826 77.999636 C 189.998025 81.332219 198.667306 81.998736 207.998538 79.999186 C 217.334335 77.999636 223.999501 72.000987 227.998601 61.998673" transform="matrix(0.855661,0,0,0.855661,184.433842,90.973568)" fill="none" stroke-width="18" style="stroke:var(--mk-ac,#C8102E)"/></g>
+    <path d="M213.53 169.70H326.47V186.81H230.64V238.15H326.47V255.26H213.53Z" style="fill:var(--mk-c,currentColor)"/>
+    <path d="M244.33 197.07H304.23V207.34H254.60V217.61H304.23V227.88H244.33Z" style="fill:var(--mk-ac,#C8102E)"/>
   </symbol>
   <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M15 12h.01"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
@@ -206,93 +284,92 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="1.6"/><path d="M3 5.5l7 5.5 7-5.5"/></symbol>
+
+  <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11.5 12 4l9.5 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-3 7 3v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2M9 18h2M13 18h2"/></symbol>
+  <symbol id="i-siding" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 8h17M3.5 12h17M3.5 16h17"/></symbol>
+  <symbol id="i-gutter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18l-1.5 4h-15z"/><path d="M17 10v10"/><path d="M17 20h3"/><path d="M7 13.5c0 1-.8 1.8-.8 2.6a.8.8 0 0 0 1.6 0c0-.8-.8-1.6-.8-2.6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/></symbol>
+  <symbol id="i-phone2" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h3l1.5 4-2 1.3a9 9 0 0 0 4.7 4.7L13 11l4 1.5v3A1.5 1.5 0 0 1 15.5 17 12.5 12.5 0 0 1 3 4.5 1.5 1.5 0 0 1 4.5 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"/></symbol>
 </defs></svg>
 
 <header id="top">
   <div class="shell bar">
     <a class="brand" href="#top" aria-label="Cashwright Construction home">
-      <svg width="34" height="34" aria-hidden="true" style="color:#F2EEE6"><use href="#cw"/></svg>
-      <span class="wm">Cash<span>wright</span><small>Construction Software Development</small></span>
+      <svg aria-hidden="true"><use href="#cw"/></svg>
+      <span class="wm"><b>CASHWRIGHT</b><small>CONSTRUCTION</small></span>
     </a>
     <nav id="nav" aria-label="Main">
-      <a href="#apps">Apps</a>
-      <a href="#how">How it works</a>
-      <a href="#company">Company</a>
+      <a href="#services">Services</a>
+      <a href="#residential">Residential</a>
+      <a href="#commercial">Commercial</a>
+      <a href="#how">How we work</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-brass hdr-btn" href="#contact">Contact us</a>
+    <a class="btn btn-red hdr-btn" href="#contact">Get an estimate</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
   </div>
 </header>
 
 <section class="hero">
   <div class="shell hero-in">
-    <svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true" style="--ac:#F2EEE6"><use href="#cw"/></svg>
-    <p class="kicker">Software for construction teams</p>
-    <h1>Field software for the trades, <em>built where the work happens.</em></h1>
-    <p class="hero-sub">Cashwright Construction builds apps for construction companies, starting with roofing. Our first runs a roofing company&rsquo;s whole day: the canvasser at the door, the rep on the roof, the office, the crews and the homeowner.</p>
-    <div class="hero-btns">
-      <a class="btn btn-brass btn-lg" href="#apps">See the app <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-ghost btn-lg" href="mailto:hello@cashwrightconstruction.com"><svg width="17" height="17" aria-hidden="true"><use href="#i-mail"/></svg> hello@cashwrightconstruction.com</a>
+    <div>
+      <p class="kicker">Roofing &amp; exteriors</p>
+      <h1>Roofs, siding and gutters, <em>built right.</em></h1>
+      <p class="hero-sub">Cashwright Construction does residential and commercial roofing, siding and gutters: from the first inspection to the last nail picked up off the lawn.</p>
+      <div class="hero-btns">
+        <a class="btn btn-red btn-lg" href="#contact">Get an estimate <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#services">Our services</a>
+      </div>
     </div>
+    <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 240 145"><use href="#cw" width="240" height="145"/></svg></div>
   </div>
   <div class="trust">
-    <div><b>Field built</b><span>with a working roofing team</span></div>
-    <div><b>Always updating</b><span>features on request</span></div>
-    <div><b>Every role</b><span>one sign-in</span></div>
-    <div><b>Phone &amp; desk</b><span>in any browser</span></div>
+    <div><b>Residential</b><span>roofing</span></div>
+    <div><b>Commercial</b><span>roofing</span></div>
+    <div><b>Siding</b><span>the whole house</span></div>
+    <div><b>Gutters</b><span>and downspouts</span></div>
   </div>
 </section>
 
 <div class="strip" aria-hidden="true">
   <div class="strip-tr">
-    <span>Canvassing</span><span>Scheduling</span><span>Inspections</span><span>Job documents</span><span>Messages</span><span>Payroll</span><span>Production</span><span>Homeowner page</span>
-    <span>Canvassing</span><span>Scheduling</span><span>Inspections</span><span>Job documents</span><span>Messages</span><span>Payroll</span><span>Production</span><span>Homeowner page</span>
+    <span>Roof replacement</span><span>Roof repair</span><span>Flat and low-slope</span><span>Inspections</span><span>Siding</span><span>Gutters</span><span>Downspouts</span><span>Gutter guards</span>
+    <span>Roof replacement</span><span>Roof repair</span><span>Flat and low-slope</span><span>Inspections</span><span>Siding</span><span>Gutters</span><span>Downspouts</span><span>Gutter guards</span>
   </div>
 </div>
 
-<section class="sec" id="apps">
+<section class="sec warm on-light" id="services">
   <div class="shell">
     <div class="app-head rv">
       <div>
-        <p class="kicker">Our apps</p>
-        <h2 class="h2">One app for the<br>whole job.</h2>
+        <p class="kicker">Services</p>
+        <h2 class="h2">Everything on the<br>outside of the building.</h2>
       </div>
     </div>
-
-    <article class="app-card rv">
-      <div>
-        <span class="n">01 / App</span>
-        <h3>The Roof Guys <span>App</span></h3>
-        <p>Field and office software for a roofing company, used every day by The Roof Guys team.</p>
-      </div>
-      <div class="links">
-        <a class="btn btn-ghost" href="https://theroofguysapp.com">theroofguysapp.com</a>
-      </div>
-    </article>
-
-    <div class="mods rv">
-      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-door"/></svg><b>Canvassing</b><p>Knock, book and hand off. The appointment lands on the rep&rsquo;s calendar while the canvasser is still at the door.</p></div>
-      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-phone"/></svg><b>Sales reps</b><p>The day, the jobs, the photos, the documents and every message, on the phone.</p></div>
-      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-sheet"/></svg><b>Inspections</b><p>Inspection sheets and photos through the final inspection, with the certificate of completion sent from the job.</p></div>
-      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-desk"/></svg><b>Office</b><p>The jobs, payroll, automations and reports in one place.</p></div>
-      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-truck"/></svg><b>Production</b><p>Crews, the schedule and supplier orders, with the weather on the board.</p></div>
-      <div class="mod"><svg width="26" height="26" aria-hidden="true"><use href="#i-home"/></svg><b>Homeowner page</b><p>Where their job stands, their documents, and a way to ask a question.</p></div>
+    <div class="svc rv">
+      <article class="svc-card"><svg width="30" height="30" aria-hidden="true"><use href="#i-house"/></svg><h3>Residential roofing</h3><p>New roofs, tear-offs and repairs for homes.</p><ul><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Asphalt shingle</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Metal</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Repairs and leaks</span></li></ul></article>
+      <article class="svc-card"><svg width="30" height="30" aria-hidden="true"><use href="#i-building"/></svg><h3>Commercial roofing</h3><p>Flat and low-slope roofs for businesses and buildings.</p><ul><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>TPO</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>EPDM</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>PVC and modified bitumen</span></li></ul></article>
+      <article class="svc-card"><svg width="30" height="30" aria-hidden="true"><use href="#i-siding"/></svg><h3>Siding</h3><p>New siding and repairs, matched to the house.</p><ul><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Full replacement</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Repairs and patches</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Trim and wraps</span></li></ul></article>
+      <article class="svc-card"><svg width="30" height="30" aria-hidden="true"><use href="#i-gutter"/></svg><h3>Gutters</h3><p>Water off the roof and away from the foundation.</p><ul><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Seamless gutters</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Downspouts</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Gutter guards</span></li></ul></article>
     </div>
   </div>
 </section>
 
-<section class="sec bone on-bone" id="company">
-  <div class="shell promise">
-    <div class="rv">
-      <p class="kicker">The company</p>
-      <h2 class="h2">Cashwright <em>Construction LLC</em></h2>
-      <p>A wright is a maker. Cashwright makes software for construction companies, and builds each app alongside the team that uses it.</p>
+<section class="sec white on-light">
+  <div class="shell split">
+    <div class="side res rv" id="residential">
+      <span class="tag2">Residential</span>
+      <h3>Your home, roof to gutters.</h3>
+      <p>One crew for the roof, the siding and the gutters, so the whole outside of the house is done once and done together.</p>
+      <ul><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>A roof inspection before anything is quoted</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Roof, siding and gutters on one estimate</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>The yard cleaned up before we leave</span></li></ul>
     </div>
-    <div class="pr-list rv">
-      <div class="pr-item"><span class="n">01</span><div><b>Built with the features all CRMs should carry</b></div></div>
-      <div class="pr-item"><span class="n">02</span><div><b>Complete company management. One app.</b></div></div>
-      <div class="pr-item"><span class="n">03</span><div><b>Features constantly added and updated, on demand or by request</b></div></div>
+    <div class="side com rv" id="commercial">
+      <span class="tag2">Commercial</span>
+      <h3>Flat roofs for working buildings.</h3>
+      <p>Single-ply and low-slope systems for offices, shops, warehouses and multifamily, measured and quoted roof by roof.</p>
+      <ul><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>TPO, EPDM and PVC membranes</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Tear-off or recover</span></li><li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Insulation and flashing to match</span></li></ul>
     </div>
   </div>
 </section>
@@ -300,26 +377,73 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
 <section class="sec" id="how">
   <div class="shell">
     <div class="rv" style="max-width:680px">
-      <p class="kicker">How it works</p>
-      <h2 class="h2">From the first knock to the finished job</h2>
+      <p class="kicker">How we work</p>
+      <h2 class="h2">From the first look to the final walk-through</h2>
     </div>
     <div class="steps rv">
-      <div class="step"><div class="dot">01</div><h3>At the door</h3><p>The canvasser books the inspection straight onto the rep&rsquo;s live calendar.</p></div>
-      <div class="step"><div class="dot">02</div><h3>On the roof</h3><p>The rep inspects, photographs and signs the job, from the phone.</p></div>
-      <div class="step"><div class="dot">03</div><h3>In the office</h3><p>Scope, supplements, documents and pay, all from the same record.</p></div>
-      <div class="step"><div class="dot">04</div><h3>On the job</h3><p>Crews build it, and the homeowner follows along on their own page.</p></div>
+      <div class="step"><div class="dot">01</div><h3>Inspect</h3><p>We get on the roof, measure it and photograph what we find.</p></div>
+      <div class="step"><div class="dot">02</div><h3>Estimate</h3><p>A written estimate, line by line, before any work starts.</p></div>
+      <div class="step"><div class="dot">03</div><h3>Build</h3><p>The crew does the work on the day it is scheduled.</p></div>
+      <div class="step"><div class="dot">04</div><h3>Walk-through</h3><p>We clean up, then walk the job with you before we call it done.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="contact">
   <div class="shell band-in">
-    <div>
-      <p class="kicker">Contact</p>
-      <h2>Talk to us about your team.</h2>
+    <div class="band-copy">
+      <p class="kicker">Get an estimate</p>
+      <h2>Tell us about your roof, siding or gutters.</h2>
+      <p class="band-sub">Send the form and we will be in touch to set up a free inspection. Or email us:</p>
       <a class="mail" href="mailto:hello@cashwrightconstruction.com">hello@cashwrightconstruction.com</a>
     </div>
-    <a class="btn btn-brass btn-lg" href="mailto:hello@cashwrightconstruction.com"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg> Email us</a>
+    <form id="leadform" class="lead" novalidate>
+      <div class="fields">
+        <div class="row">
+          <div class="f"><label for="fn">First name</label><input id="fn" name="first_name" type="text" autocomplete="given-name" required><span class="err">Please enter your first name.</span></div>
+          <div class="f"><label for="ln">Last name</label><input id="ln" name="last_name" type="text" autocomplete="family-name" required><span class="err">Please enter your last name.</span></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Please enter a phone number we can reach you at.</span></div>
+          <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email address.</span></div>
+        </div>
+        <div class="f"><label for="ad">Property address</label><input id="ad" name="address" type="text" autocomplete="street-address" placeholder="Street, city, zip" required><span class="err">We need the address to look at the property.</span></div>
+        <div class="row">
+          <div class="f">
+            <label for="sv">What do you need</label>
+            <select id="sv" name="service" required>
+              <option value="">Select one</option>
+              <option>Residential roofing</option>
+              <option>Commercial roofing</option>
+              <option>Roof repair or leak</option>
+              <option>Storm or hail damage</option>
+              <option>Siding</option>
+              <option>Gutters</option>
+              <option>Not sure, need an inspection</option>
+            </select>
+            <span class="err">Pick the closest option.</span>
+          </div>
+          <div class="f">
+            <label for="ur">How soon</label>
+            <select id="ur" name="urgency">
+              <option>Emergency, active leak</option>
+              <option selected>Within 30 days</option>
+              <option>1 to 3 months</option>
+              <option>Just planning ahead</option>
+            </select>
+          </div>
+        </div>
+        <div class="f"><label for="ms">Anything else we should know</label><textarea id="ms" name="message" placeholder="Age of the roof, where you see the problem, whether a claim is already filed."></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-char btn-lg" type="submit">Request an estimate <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="formerr" id="formerr" role="alert"></p>
+      </div>
+      <div class="sent" role="status" aria-live="polite">
+        <h3>Request received</h3>
+        <p>Thank you. We will be in touch to set a time to look at the property.</p>
+      </div>
+    </form>
+
   </div>
 </section>
 
@@ -327,43 +451,44 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
   <div class="shell">
     <div class="fgrid">
       <div class="fbrand">
-        <div style="display:flex;align-items:center;gap:12px">
-          <svg width="40" height="40" aria-hidden="true" style="color:#F2EEE6"><use href="#cw"/></svg>
-          <div><div class="wm">Cash<span>wright</span></div><div class="tag">Construction Software Development</div></div>
-        </div>
-        <p>Software for construction teams.</p>
+        <a class="brand" href="#top" aria-label="Cashwright Construction home">
+          <svg aria-hidden="true"><use href="#cw"/></svg>
+      <span class="wm"><b>CASHWRIGHT</b><small>CONSTRUCTION</small></span>
+        </a>
+        <p>Residential roofing, commercial roofing, siding and gutters.</p>
       </div>
       <div class="fcol">
-        <b>Apps</b>
-        <a href="https://theroofguysapp.com">The Roof Guys App</a>
+        <b>Services</b>
+        <a href="#residential">Residential roofing</a>
+        <a href="#commercial">Commercial roofing</a>
+        <a href="#services">Siding</a>
+        <a href="#services">Gutters</a>
       </div>
       <div class="fcol">
         <b>Company</b>
-        <a href="#how">How it works</a>
-        <a href="#company">The company</a>
-        <a href="mailto:hello@cashwrightconstruction.com">hello@cashwrightconstruction.com</a>
+        <a href="#how">How we work</a>
+        <a href="#contact">Get an estimate</a>
       </div>
       <div class="fcol">
-        <b>Legal</b>
-        <a href="https://theroofguysapp.com/privacy">Privacy Policy</a>
-        <a href="https://theroofguysapp.com/terms">Terms of Service</a>
+        <b>Contact</b>
+        <a href="#contact">Request an estimate</a>
+        <a href="mailto:hello@cashwrightconstruction.com">hello@cashwrightconstruction.com</a>
       </div>
     </div>
     <div class="fbot">
       <span>&copy; <span id="yr">2026</span> Cashwright Construction LLC. All rights reserved.</span>
-      <span>Software for construction teams</span>
+      <span>Roofing &amp; exteriors</span>
     </div>
   </div>
 </footer>
-
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
-  "@type":"Organization",
+  "@type":"RoofingContractor",
   "name":"Cashwright Construction LLC",
   "url":"https://cashwrightconstruction.com/",
   "email":"hello@cashwrightconstruction.com",
-  "description":"Cashwright Construction LLC builds software for construction teams, starting with The Roof Guys App."
+  "description":"Residential roofing, commercial roofing, siding and gutters."
 }
 </script>
 <script>
@@ -381,6 +506,38 @@ footer{background:var(--ink);padding-block:clamp(52px,7vw,78px) 34px}
   nav.addEventListener('click', function(e){
     if(e.target.tagName === 'A'){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
   });
+  var form = document.getElementById('leadform');
+  if (form) {
+    var errBox = document.getElementById('formerr');
+    var mailOk = function(v){ return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v); };
+    var settle = function(e){ var f = e.target.closest && e.target.closest('.f'); if (f) f.classList.remove('bad'); };
+    form.addEventListener('input', settle);
+    form.addEventListener('change', settle);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      errBox.textContent = '';
+      var bad = false;
+      form.querySelectorAll('[required]').forEach(function(el){
+        var ok = el.value.trim() !== '' && (el.type !== 'email' || mailOk(el.value.trim()));
+        el.closest('.f').classList.toggle('bad', !ok);
+        if (!ok) bad = true;
+      });
+      if (bad) { var first = form.querySelector('.f.bad input, .f.bad select'); if (first) first.focus(); return; }
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = 'Sending...';
+      var payload = {};
+      new FormData(form).forEach(function(v, k){ payload[k] = v; });
+      var fail = function(msg){ btn.disabled = false; btn.innerHTML = label; errBox.textContent = msg; };
+      fetch('/api/inspection', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+        .then(function(res){
+          if (!res.ok || !res.d.ok) return fail((res.d && res.d.error) || 'That did not send. Please email us instead.');
+          form.classList.add('done');
+        })
+        .catch(function(){ fail('That did not send. Please email us instead.'); });
+    });
+  }
   var rv = document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
